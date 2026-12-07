@@ -9,7 +9,7 @@ require "yaml"
 module DsiUnitInventory
   OUTPUT = File.expand_path("../../data/dsi_unit_inventory.yml", __dir__)
   FIXTURES = File.expand_path("../../spec/fixtures", __dir__)
-  ROOT = File.expand_path("../..", __dir__)
+  SAMPLE = File.expand_path("../../sample_dcc.xml", __dir__)
 
   UNIT_ELEMENTS = %w[
     unit unitXMLList listUnit unitPhase unitPhaseXMLList listUnitPhase
@@ -21,11 +21,17 @@ module DsiUnitInventory
   def build
     sources = Hash.new { |h, k| h[k] = [] }
 
-    Dir.glob(File.join(FIXTURES, "**/*.xml")).each do |path|
+    source_files.each do |path|
       expressions(path).each { |expression| sources[expression] << path }
     end
 
     sources.sort.to_h { |expression, paths| [expression, tally(paths)] }
+  end
+
+  # The fixtures plus the tracked root sample, the only tracked file with
+  # \kilo\ohm and \per\kelvin. Named explicitly, not globbed.
+  def source_files
+    Dir.glob(File.join(FIXTURES, "**/*.xml")) << SAMPLE
   end
 
   def tally(paths)
