@@ -16,6 +16,8 @@ module DsiUnitInventory
     nonSIUnit
   ].freeze
 
+  XML_LIST_ELEMENTS = %w[unitXMLList unitPhaseXMLList].freeze
+
   module_function
 
   def build
@@ -40,14 +42,23 @@ module DsiUnitInventory
 
   def expressions(path)
     doc = Nokogiri::XML(File.read(path))
-    doc.xpath("//*").filter_map do |node|
-      next unless UNIT_ELEMENTS.include?(node.name)
+    doc.xpath("//*").flat_map do |node|
+      next [] unless UNIT_ELEMENTS.include?(node.name)
 
-      text = node.text.strip
-      text unless text.empty?
+      tokens(node)
     end
   rescue Nokogiri::XML::SyntaxError
     []
+  end
+
+  # XML list elements hold several whitespace-separated unit expressions;
+  # the other elements hold exactly one, which may itself contain spaces
+  # (e.g. "kilowatt hour").
+  def tokens(node)
+    text = node.text.strip
+    return text.split(/[ \t\r\n]+/) if XML_LIST_ELEMENTS.include?(node.name)
+
+    text.empty? ? [] : [text]
   end
 
   def to_yaml(inventory = build)

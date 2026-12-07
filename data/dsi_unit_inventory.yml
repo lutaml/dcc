@@ -3,8 +3,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\ampere":
-  files: 11
-  occurrences: 33
+  files: 13
+  occurrences: 37
 "\\ampere hour":
   files: 1
   occurrences: 2
@@ -129,14 +129,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\decibel":
-  files: 2
-  occurrences: 3
-"\\decibel \\decibel \\weber \\weber \\knot \\knot":
-  files: 1
-  occurrences: 1
-"\\decibel \\planckbar":
-  files: 1
-  occurrences: 1
+  files: 4
+  occurrences: 6
 "\\degree":
   files: 9
   occurrences: 22
@@ -163,10 +157,7 @@ HRC:
   occurrences: 5
 "\\degreecelsius":
   files: 10
-  occurrences: 26
-"\\degreecelsius \\metre":
-  files: 1
-  occurrences: 1
+  occurrences: 27
 "\\electronmass":
   files: 1
   occurrences: 1
@@ -198,11 +189,8 @@ HRC:
   files: 1
   occurrences: 2
 "\\gram":
-  files: 3
-  occurrences: 4
-"\\gram \\pascal":
-  files: 1
-  occurrences: 1
+  files: 4
+  occurrences: 5
 "\\gray":
   files: 1
   occurrences: 1
@@ -219,11 +207,8 @@ HRC:
   files: 2
   occurrences: 4
 "\\henry":
-  files: 2
-  occurrences: 2
-"\\henry \\litre":
-  files: 1
-  occurrences: 1
+  files: 3
+  occurrences: 3
 "\\hertz":
   files: 4
   occurrences: 5
@@ -243,23 +228,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\kelvin":
-  files: 15
-  occurrences: 81
-"\\kelvin \\ampere":
-  files: 1
-  occurrences: 1
-"\\kelvin \\knot":
-  files: 1
-  occurrences: 1
-"\\kelvin \\metre":
-  files: 1
-  occurrences: 1
-"\\kelvin \\planckbar":
-  files: 1
-  occurrences: 1
-"\\kelvin \\tonne":
-  files: 2
-  occurrences: 2
+  files: 18
+  occurrences: 88
 "\\kelvin\\ampere":
   files: 1
   occurrences: 8
@@ -303,15 +273,9 @@ HRC:
   files: 1
   occurrences: 1
 "\\kilogram":
-  files: 13
-  occurrences: 34
+  files: 14
+  occurrences: 36
 "\\kilogram   \\metre\\tothe{2}   \\micro    \\ampere\\tothe{   -1}\\second \\tothe{-2   }":
-  files: 1
-  occurrences: 1
-"\\kilogram \\ampere":
-  files: 1
-  occurrences: 1
-"\\kilogram \\second \\ampere":
   files: 1
   occurrences: 1
 "\\kilogram\\metre":
@@ -378,14 +342,14 @@ HRC:
   files: 1
   occurrences: 12
 "\\knot":
-  files: 5
-  occurrences: 8
+  files: 6
+  occurrences: 11
 "\\liter":
   files: 1
   occurrences: 1
 "\\litre":
-  files: 3
-  occurrences: 4
+  files: 4
+  occurrences: 6
 "\\lumen":
   files: 1
   occurrences: 1
@@ -399,11 +363,8 @@ HRC:
   files: 2
   occurrences: 2
 "\\metre":
-  files: 18
-  occurrences: 314
-"\\metre \\kelvin":
-  files: 1
-  occurrences: 1
+  files: 19
+  occurrences: 317
 "\\metre83576":
   files: 1
   occurrences: 1
@@ -426,11 +387,8 @@ HRC:
   files: 3
   occurrences: 9
 "\\metre\\second\\tothe{-1}":
-  files: 5
-  occurrences: 15
-"\\metre\\second\\tothe{-1} \\metre\\second\\tothe{-1}":
-  files: 1
-  occurrences: 1
+  files: 6
+  occurrences: 17
 "\\metre\\second\\tothe{-2}":
   files: 2
   occurrences: 5
@@ -583,10 +541,7 @@ HRC:
   occurrences: 1
 "\\newton":
   files: 5
-  occurrences: 8
-"\\newton \\ampere":
-  files: 1
-  occurrences: 1
+  occurrences: 9
 "\\newton\\second\\tothe{-1}":
   files: 1
   occurrences: 1
@@ -609,8 +564,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\pascal":
-  files: 4
-  occurrences: 13
+  files: 5
+  occurrences: 14
 "\\per\\kelvin":
   files: 1
   occurrences: 1
@@ -633,8 +588,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\planckbar":
-  files: 3
-  occurrences: 7
+  files: 4
+  occurrences: 9
 "\\planckbarNUL":
   files: 1
   occurrences: 1
@@ -660,8 +615,8 @@ HRC:
   files: 3
   occurrences: 6
 "\\second":
-  files: 7
-  occurrences: 16
+  files: 8
+  occurrences: 17
 "\\second\\metre":
   files: 3
   occurrences: 10
@@ -690,11 +645,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\tonne":
-  files: 5
-  occurrences: 8
-"\\tonne \\litre":
-  files: 1
-  occurrences: 1
+  files: 6
+  occurrences: 11
 "\\torr":
   files: 2
   occurrences: 4
@@ -732,8 +684,8 @@ HRC:
   files: 1
   occurrences: 1
 "\\weber":
-  files: 2
-  occurrences: 3
+  files: 3
+  occurrences: 5
 "\\yocto\\metre":
   files: 1
   occurrences: 1
