@@ -1,0 +1,778 @@
+---
+HRC:
+  files: 1
+  occurrences: 1
+"\\ampere":
+  files: 11
+  occurrences: 33
+"\\ampere hour":
+  files: 1
+  occurrences: 2
+"\\ampere\\ampere":
+  files: 4
+  occurrences: 14
+"\\ampere\\degree":
+  files: 3
+  occurrences: 5
+"\\ampere\\kelvin":
+  files: 1
+  occurrences: 6
+"\\ampere\\radian":
+  files: 3
+  occurrences: 6
+"\\ampere\\tothe{+0.5}":
+  files: 1
+  occurrences: 1
+"\\ampere\\tothe{+0}":
+  files: 1
+  occurrences: 1
+"\\ampere\\tothe{-0.5}":
+  files: 1
+  occurrences: 1
+"\\ampere\\tothe{-005}":
+  files: 1
+  occurrences: 1
+"\\ampere\\tothe{-0}":
+  files: 1
+  occurrences: 1
+"\\ampere\\tothe{0.2}":
+  files: 1
+  occurrences: 1
+"\\ampere\\volt":
+  files: 3
+  occurrences: 5
+"\\angstrom":
+  files: 1
+  occurrences: 1
+"\\arcminute":
+  files: 2
+  occurrences: 10
+"\\arcminute\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\arcsecond":
+  files: 2
+  occurrences: 3
+"\\arcsecond\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\astronomicalunit":
+  files: 2
+  occurrences: 2
+"\\atomicmassunit":
+  files: 1
+  occurrences: 1
+"\\atomicunittime":
+  files: 1
+  occurrences: 1
+"\\atto\\metre":
+  files: 1
+  occurrences: 1
+"\\bar":
+  files: 3
+  occurrences: 4
+"\\bar\\bar":
+  files: 2
+  occurrences: 8
+"\\barel of oil":
+  files: 1
+  occurrences: 4
+"\\barn":
+  files: 1
+  occurrences: 1
+"\\becquerel":
+  files: 1
+  occurrences: 1
+"\\bel":
+  files: 2
+  occurrences: 2
+"\\bohr":
+  files: 1
+  occurrences: 1
+"\\candela":
+  files: 3
+  occurrences: 4
+"\\centi\\arcsecond":
+  files: 1
+  occurrences: 1
+"\\centi\\metre":
+  files: 1
+  occurrences: 1
+"\\centi\\metre\\tothe{3}":
+  files: 2
+  occurrences: 2
+"\\clight":
+  files: 1
+  occurrences: 1
+"\\coulomb":
+  files: 3
+  occurrences: 4
+"\\dalton":
+  files: 2
+  occurrences: 2
+"\\day":
+  files: 1
+  occurrences: 1
+"\\deca\\kilogram":
+  files: 1
+  occurrences: 1
+"\\deca\\metre":
+  files: 1
+  occurrences: 1
+"\\deci\\bel":
+  files: 1
+  occurrences: 1
+"\\deci\\decibel":
+  files: 1
+  occurrences: 1
+"\\deci\\metre":
+  files: 1
+  occurrences: 1
+"\\decibel":
+  files: 2
+  occurrences: 3
+"\\decibel \\decibel \\weber \\weber \\knot \\knot":
+  files: 1
+  occurrences: 1
+"\\decibel \\planckbar":
+  files: 1
+  occurrences: 1
+"\\degree":
+  files: 9
+  occurrences: 22
+"\\degreeCelsius":
+  files: 8
+  occurrences: 22
+"\\degree\\ampere":
+  files: 3
+  occurrences: 5
+"\\degree\\degree":
+  files: 4
+  occurrences: 7
+"\\degree\\metre":
+  files: 2
+  occurrences: 2
+"\\degree\\radian":
+  files: 3
+  occurrences: 5
+"\\degree\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\degree\\volt":
+  files: 3
+  occurrences: 5
+"\\degreecelsius":
+  files: 10
+  occurrences: 26
+"\\degreecelsius \\metre":
+  files: 1
+  occurrences: 1
+"\\electronmass":
+  files: 1
+  occurrences: 1
+"\\electronvolt":
+  files: 1
+  occurrences: 1
+"\\electronvolt\\metre\\tothe{2}\\ampere\\tothe{-1}\\dalton\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\elementarycharge":
+  files: 1
+  occurrences: 1
+"\\exa\\metre":
+  files: 1
+  occurrences: 1
+"\\farad":
+  files: 1
+  occurrences: 1
+"\\femto\\metre":
+  files: 1
+  occurrences: 1
+"\\femto\\one":
+  files: 1
+  occurrences: 1
+"\\giga\\metre":
+  files: 1
+  occurrences: 1
+"\\gon":
+  files: 1
+  occurrences: 2
+"\\gram":
+  files: 3
+  occurrences: 4
+"\\gram \\pascal":
+  files: 1
+  occurrences: 1
+"\\gray":
+  files: 1
+  occurrences: 1
+"\\hartree":
+  files: 1
+  occurrences: 1
+"\\hectare":
+  files: 2
+  occurrences: 2
+"\\hecto\\metre":
+  files: 1
+  occurrences: 1
+"\\hecto\\pascal":
+  files: 2
+  occurrences: 4
+"\\henry":
+  files: 2
+  occurrences: 2
+"\\henry \\litre":
+  files: 1
+  occurrences: 1
+"\\hertz":
+  files: 4
+  occurrences: 5
+"\\hour":
+  files: 3
+  occurrences: 6
+"\\joule":
+  files: 4
+  occurrences: 12
+"\\joule\\joule":
+  files: 1
+  occurrences: 8
+"\\joule\\kelvin\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\katal":
+  files: 1
+  occurrences: 1
+"\\kelvin":
+  files: 15
+  occurrences: 81
+"\\kelvin \\ampere":
+  files: 1
+  occurrences: 1
+"\\kelvin \\knot":
+  files: 1
+  occurrences: 1
+"\\kelvin \\metre":
+  files: 1
+  occurrences: 1
+"\\kelvin \\planckbar":
+  files: 1
+  occurrences: 1
+"\\kelvin \\tonne":
+  files: 2
+  occurrences: 2
+"\\kelvin\\ampere":
+  files: 1
+  occurrences: 8
+"\\kelvin\\kelvin":
+  files: 2
+  occurrences: 11
+"\\kelvin\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\kelvin\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kelvin\\tothe{2}\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kiloGram\\metre\\tothe{2}\\ampere\\tothE{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilo\\bel":
+  files: 1
+  occurrences: 1
+"\\kilo\\electronvolt":
+  files: 1
+  occurrences: 1
+"\\kilo\\electronvolt\\kilo\\electronvolt":
+  files: 1
+  occurrences: 4
+"\\kilo\\gram":
+  files: 1
+  occurrences: 1
+"\\kilo\\metre":
+  files: 2
+  occurrences: 2
+"\\kilo\\metre\\hour\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\kilog ram\\metre\\tothe {2}\\micro\\ampere\\tothe{-1}\\he cto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram":
+  files: 13
+  occurrences: 34
+"\\kilogram   \\metre\\tothe{2}   \\micro    \\ampere\\tothe{   -1}\\second \\tothe{-2   }":
+  files: 1
+  occurrences: 1
+"\\kilogram \\ampere":
+  files: 1
+  occurrences: 1
+"\\kilogram \\second \\ampere":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{-3}":
+  files: 4
+  occurrences: 4
+"\\kilogram\\metre\\tothe{0.5}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2.0 2}\\micro\\ampere\\tothe{  -1   }":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2.0000}\\micro\\ampere\\tothe{-001}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2.5}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2.324}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2/3}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2e2}\\micro\\ampere\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}+\\ampere\\tothe{-1}-\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\ampere\\tothe{-2}\\second\\tothe{-3}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{\\metre}\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\micro\\nano\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\micro\\per\\ampere/\\hecto\\second\\tothe{2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\micro\\tothe{-1}\\milli\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\kilogram\\metre\\tothe{2}\\second\\tothe{-1}":
+  files: 2
+  occurrences: 3
+"\\kilogram\\metre\\tothe{2}\\second\\tothe{-3}\\ampere\\tothe{-2}":
+  files: 1
+  occurrences: 2
+"\\kilogram\\metre\\tothe{{2}}\\micro\\ampere\\tothe{{-1}\\hecto\\second\\tothe{-2}}":
+  files: 1
+  occurrences: 1
+"\\kilowatt hour":
+  files: 1
+  occurrences: 3
+"\\kilowatt hour\\kilowatt hour":
+  files: 1
+  occurrences: 12
+"\\knot":
+  files: 5
+  occurrences: 8
+"\\liter":
+  files: 1
+  occurrences: 1
+"\\litre":
+  files: 3
+  occurrences: 4
+"\\lumen":
+  files: 1
+  occurrences: 1
+"\\lux":
+  files: 1
+  occurrences: 1
+"\\mega\\metre":
+  files: 1
+  occurrences: 1
+"\\meter":
+  files: 2
+  occurrences: 2
+"\\metre":
+  files: 18
+  occurrences: 314
+"\\metre \\kelvin":
+  files: 1
+  occurrences: 1
+"\\metre83576":
+  files: 1
+  occurrences: 1
+"\\metre\\\\tothe{2}\\ampere\\tothe{-1}\\\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\metre\\degree":
+  files: 1
+  occurrences: 1
+"\\metre\\metre":
+  files: 7
+  occurrences: 524
+"\\metre\\metre\\tothe{-1}":
+  files: 4
+  occurrences: 4
+"\\metre\\radian":
+  files: 2
+  occurrences: 9
+"\\metre\\second":
+  files: 3
+  occurrences: 9
+"\\metre\\second\\tothe{-1}":
+  files: 5
+  occurrences: 15
+"\\metre\\second\\tothe{-1} \\metre\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\metre\\second\\tothe{-2}":
+  files: 2
+  occurrences: 5
+"\\metre\\tothe{-1}\\metre":
+  files: 1
+  occurrences: 1
+"\\metre\\tothe{0,5}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\metre\\tothe{0}":
+  files: 2
+  occurrences: 4
+"\\metre\\tothe{2\\kilogram}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\metre\\tothe{2}\\ampere\\tothe{-1}\\second\\tothe{-2}\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}":
+  files: 1
+  occurrences: 2
+"\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}":
+  files: 1
+  occurrences: 4
+"\\metre\\tothe{3}":
+  files: 8
+  occurrences: 20
+"\\micro\\arcminute":
+  files: 1
+  occurrences: 1
+"\\micro\\mega\\ampere":
+  files: 1
+  occurrences: 1
+"\\micro\\metre":
+  files: 1
+  occurrences: 1
+"\\micro\\radian":
+  files: 1
+  occurrences: 1
+"\\micro\\radian\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\milli\\bar":
+  files: 4
+  occurrences: 8
+"\\milli\\day":
+  files: 1
+  occurrences: 1
+"\\milli\\decibel":
+  files: 1
+  occurrences: 1
+"\\milli\\degreecelsius":
+  files: 1
+  occurrences: 1
+"\\milli\\gram":
+  files: 1
+  occurrences: 1
+"\\milli\\hour":
+  files: 1
+  occurrences: 1
+"\\milli\\kelvin":
+  files: 2
+  occurrences: 2
+"\\milli\\kelvin\\milli\\kelvin":
+  files: 1
+  occurrences: 1
+"\\milli\\kilogram":
+  files: 1
+  occurrences: 1
+"\\milli\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{+0}\\nano\\second\\tothe{-0}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{-0}\\nano\\second\\tothe{-0}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{-1}\\nano\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{0}\\nano\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{0}\\nano\\second\\tothe{0}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{0}":
+  files: 1
+  occurrences: 1
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\milli\\minute":
+  files: 1
+  occurrences: 1
+"\\milli\\mmhg":
+  files: 1
+  occurrences: 1
+"\\milli\\one":
+  files: 1
+  occurrences: 1
+"\\milli\\volt":
+  files: 1
+  occurrences: 1
+"\\milli\\volt\\second\\tothe{2}\\metre\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\millimetre\\tothe{2}\\ampere\\tothe{-1}\\second^-2":
+  files: 1
+  occurrences: 1
+"\\minute":
+  files: 3
+  occurrences: 4
+"\\mmHg":
+  files: 1
+  occurrences: 1
+"\\mmhg":
+  files: 3
+  occurrences: 4
+"\\mole":
+  files: 1
+  occurrences: 1
+"\\mole\\one":
+  files: 1
+  occurrences: 1
+"\\nano\\candela":
+  files: 1
+  occurrences: 1
+"\\nano\\degree":
+  files: 1
+  occurrences: 1
+"\\nano\\metre":
+  files: 1
+  occurrences: 1
+"\\naturalunittime":
+  files: 1
+  occurrences: 1
+"\\nauticalmile":
+  files: 1
+  occurrences: 1
+"\\neper":
+  files: 1
+  occurrences: 1
+"\\newton":
+  files: 5
+  occurrences: 8
+"\\newton \\ampere":
+  files: 1
+  occurrences: 1
+"\\newton\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\ohm":
+  files: 1
+  occurrences: 1
+"\\one":
+  files: 10
+  occurrences: 20
+"\\one\\minute\\arcsecond":
+  files: 1
+  occurrences: 1
+"\\one\\one":
+  files: 1
+  occurrences: 1
+"\\one\\tothe{5}":
+  files: 1
+  occurrences: 1
+"\\ounce":
+  files: 1
+  occurrences: 1
+"\\pascal":
+  files: 4
+  occurrences: 13
+"\\percent":
+  files: 6
+  occurrences: 12
+"\\peta\\metre":
+  files: 1
+  occurrences: 1
+"\\pico\\coulomb":
+  files: 1
+  occurrences: 2
+"\\pico\\coulomb\\metre\\tothe{-1}\\second\\tothe{2}":
+  files: 1
+  occurrences: 1
+"\\pico\\coulomb\\second\\tothe{2}\\metre\\tothe{-1}":
+  files: 1
+  occurrences: 2
+"\\pico\\metre":
+  files: 1
+  occurrences: 1
+"\\planckbar":
+  files: 3
+  occurrences: 7
+"\\planckbarNUL":
+  files: 1
+  occurrences: 1
+"\\radian":
+  files: 9
+  occurrences: 47
+"\\radian\\ampere":
+  files: 3
+  occurrences: 6
+"\\radian\\degree":
+  files: 3
+  occurrences: 5
+"\\radian\\metre":
+  files: 2
+  occurrences: 10
+"\\radian\\radian":
+  files: 4
+  occurrences: 17
+"\\radian\\tothe{1}":
+  files: 1
+  occurrences: 1
+"\\radian\\volt":
+  files: 3
+  occurrences: 6
+"\\second":
+  files: 7
+  occurrences: 16
+"\\second\\metre":
+  files: 3
+  occurrences: 10
+"\\second\\second":
+  files: 3
+  occurrences: 8
+"\\second\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\siemens":
+  files: 3
+  occurrences: 3
+"\\sievert":
+  files: 1
+  occurrences: 1
+"\\steradian":
+  files: 2
+  occurrences: 2
+"\\teperatur":
+  files: 1
+  occurrences: 1
+"\\tera\\metre":
+  files: 1
+  occurrences: 1
+"\\tesla":
+  files: 1
+  occurrences: 1
+"\\tonne":
+  files: 5
+  occurrences: 8
+"\\tonne \\litre":
+  files: 1
+  occurrences: 1
+"\\torr":
+  files: 2
+  occurrences: 4
+"\\tothe{-1}\\milli\\dalton\\metre\\tothe{{ 0,5}\\micro\\tothe{-1}\\nanoampere\\tothe{-1}\\micor\\hecto\\second\\tothe{-2/3*kg}\\tothe{}":
+  files: 1
+  occurrences: 1
+"\\tothe{-2}\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  files: 1
+  occurrences: 1
+"\\volt":
+  files: 4
+  occurrences: 18
+"\\volt\\ampere":
+  files: 3
+  occurrences: 5
+"\\volt\\degree":
+  files: 3
+  occurrences: 5
+"\\volt\\milli\\volt\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\volt\\milli\\volt\\tothe{-1}\\volt":
+  files: 1
+  occurrences: 1
+"\\volt\\pico\\coulomb\\tothe{-1}":
+  files: 1
+  occurrences: 1
+"\\volt\\radian":
+  files: 3
+  occurrences: 6
+"\\volt\\volt":
+  files: 3
+  occurrences: 26
+"\\watt":
+  files: 1
+  occurrences: 1
+"\\weber":
+  files: 2
+  occurrences: 3
+"\\yocto\\metre":
+  files: 1
+  occurrences: 1
+"\\yotta\\metre":
+  files: 1
+  occurrences: 1
+"\\zepto\\metre":
+  files: 1
+  occurrences: 1
+"\\zetta\\metre":
+  files: 1
+  occurrences: 1
+fahrenheit:
+  files: 1
+  occurrences: 1
+feet:
+  files: 1
+  occurrences: 1
+ft(U.S. survey):
+  files: 1
+  occurrences: 1
+gallon(U.K.):
+  files: 1
+  occurrences: 1
+imperial gallon:
+  files: 2
+  occurrences: 10
+inch:
+  files: 1
+  occurrences: 1
+kilowatt hour:
+  files: 2
+  occurrences: 9
+knot:
+  files: 2
+  occurrences: 7
+metre:
+  files: 1
+  occurrences: 1
+milimetre of mercury, conventional:
+  files: 2
+  occurrences: 8
+onne:
+  files: 1
+  occurrences: 1
+ounce:
+  files: 2
+  occurrences: 12
