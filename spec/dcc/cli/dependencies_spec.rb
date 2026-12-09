@@ -38,9 +38,9 @@ RSpec.describe "dcc runtime dependencies" do
   # Require paths whose gem name is not simply the first path segment.
   def gem_for(path)
     {
-      "lutaml/model" => "lutaml-model",
-      # lutaml-model also ships the lutaml/xml require path.
-      "lutaml/xml" => "lutaml-model",
+      "lutaml/model" => "lutaml",
+      # lutaml also ships the lutaml/xml require path.
+      "lutaml/xml" => "lutaml",
       "sinatra/base" => "sinatra",
     }.fetch(path) { path.split("/").first }
   end
