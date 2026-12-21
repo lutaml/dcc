@@ -146,17 +146,27 @@ RSpec.describe Dcc::Si::UnitResolver do
   # lib/ code loads only through the autoload entries in lib/dcc/si.rb, so
   # loading the resolver must leave ResolvedUnit, Refusal and DeclaredNonSi
   # pending. A fresh process keeps this suite's loaded constants out.
-  it "loads ResolvedUnit, Refusal and DeclaredNonSi only through autoload" do
-    lib = File.expand_path("../../../lib", __dir__)
-    script = <<~RUBY
-      require "dcc"
-      Dcc::Si::UnitResolver
-      print %i[ResolvedUnit Refusal DeclaredNonSi]
-        .map { |name| Dcc::Si.autoload?(name) ? 1 : 0 }.join(",")
-    RUBY
-    out, err, status = Open3.capture3(RbConfig.ruby, "-I#{lib}", "-e", script)
-    raise "probe failed: #{err}" unless status.success?
+  describe "loading" do
+    let(:autoload_probe) do
+      <<~RUBY
+        require "dcc"
+        Dcc::Si::UnitResolver
+        print %i[ResolvedUnit Refusal DeclaredNonSi]
+          .map { |name| Dcc::Si.autoload?(name) ? 1 : 0 }.join(",")
+      RUBY
+    end
 
-    expect(out).to eq("1,1,1")
+    let(:pending_autoloads) do
+      lib = File.expand_path("../../../lib", __dir__)
+      out, err, status = Open3.capture3(RbConfig.ruby, "-I#{lib}", "-e",
+                                        autoload_probe)
+      raise "probe failed: #{err}" unless status.success?
+
+      out
+    end
+
+    it "leaves ResolvedUnit, Refusal and DeclaredNonSi to autoload" do
+      expect(pending_autoloads).to eq("1,1,1")
+    end
   end
 end
