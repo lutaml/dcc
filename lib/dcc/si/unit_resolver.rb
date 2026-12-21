@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "resolved_unit"
-
 module Dcc
   module Si
     # Grounds a D-SI unit expression (`\kilo\ohm`, `\metre\per\second\squared`,

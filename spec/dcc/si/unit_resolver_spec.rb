@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "open3"
+require "rbconfig"
 
 RSpec.describe Dcc::Si::UnitResolver do
   def resolve(expression)
@@ -139,5 +141,22 @@ RSpec.describe Dcc::Si::UnitResolver do
       expect { resolve("\\metre") }
         .to raise_error(Dcc::MissingDependencyError, /'unitsml' gem/)
     end
+  end
+
+  # lib/ code loads only through the autoload entries in lib/dcc/si.rb, so
+  # loading the resolver must leave ResolvedUnit, Refusal and DeclaredNonSi
+  # pending. A fresh process keeps this suite's loaded constants out.
+  it "loads ResolvedUnit, Refusal and DeclaredNonSi only through autoload" do
+    lib = File.expand_path("../../../lib", __dir__)
+    script = <<~RUBY
+      require "dcc"
+      Dcc::Si::UnitResolver
+      print %i[ResolvedUnit Refusal DeclaredNonSi]
+        .map { |name| Dcc::Si.autoload?(name) ? 1 : 0 }.join(",")
+    RUBY
+    out, err, status = Open3.capture3(RbConfig.ruby, "-I#{lib}", "-e", script)
+    raise "probe failed: #{err}" unless status.success?
+
+    expect(out).to eq("1,1,1")
   end
 end
