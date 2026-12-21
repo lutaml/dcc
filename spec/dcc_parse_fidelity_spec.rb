@@ -53,13 +53,13 @@ RSpec.describe Dcc, ".parse" do
     # Counted alongside the list itself: a dcc:list that parses back to an
     # empty wrapper still round-trips 1 to 1, so only the children catch it.
     #
-    # 8 of 13, not 13 of 13. The five still lost sit under
-    # measurementMetaData/metaData/data, and dcc:data is unmapped on
-    # Dcc::Base::Statement, which MeasurementMetaData includes. Pinning the
-    # real number locks in the fix and the known gap together: map dcc:data
-    # and this example fails, telling you to raise the number.
+    # 13 of 13. Five of them sit under statement or metaData/data, and
+    # dcc:data is still unmapped on Dcc::Base::Statement, which
+    # MeasurementMetaData includes. lutaml (>= 0.12.20) carries unmapped
+    # children through as raw content, so they reach the output anyway, but
+    # their si: children lose the namespace declaration (see valueXMLList).
     it "recovers the quantities dcc:list was hiding in dcclib/valid.xml" do
-      expect(counts("dcclib/valid.xml", "quantity")).to eq(in: 13, out: 8)
+      expect(counts("dcclib/valid.xml", "quantity")).to eq(in: 13, out: 13)
     end
   end
 
@@ -140,9 +140,11 @@ RSpec.describe Dcc, ".parse" do
       expect(texts.size).to eq(element_count(serialized, "realListXMLList"))
     end
 
-    # 5 of 9, capped by that same unmapped dcc:data rather than by anything
-    # this change controls. Asserted absolutely as well as as a ratio, so a
-    # regression that dropped every list could not satisfy 0 == 0.
+    # 5 of 9. The other four sit under the unmapped metaData/data. lutaml
+    # emits them as raw content, but without an xmlns:si declaration in
+    # scope, so the si:valueXMLList elements are unbound and not counted here.
+    # Asserted absolutely as well as as a ratio, so a regression that dropped
+    # every list could not satisfy 0 == 0.
     it "recovers the value lists dcc:list was hiding" do
       expect(counts("dcclib/valid.xml", "valueXMLList")).to eq(in: 9, out: 5)
     end
