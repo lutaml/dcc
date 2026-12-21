@@ -235,6 +235,58 @@ RSpec.describe Dcc::QuantityMath::Matrix do
                                   covariance: [[1, 0], [0, 1]])
       expect { pair + other }.to raise_error(ArgumentError, /unit mismatch/)
     end
+
+    def single(value, unit, variance = 0)
+      described_class.new(values: [value], units: [unit],
+                          covariance: [[variance]])
+    end
+
+    context "with units of the same dimension" do
+      let(:ohm_metre) do
+        described_class.new(values: [1, 1], units: ["\\ohm", "\\metre"],
+                            covariance: [[0, 0], [0, 0]])
+      end
+      let(:kilo_ohm_milli_metre) do
+        described_class.new(values: [1, 1],
+                            units: ["\\kilo\\ohm", "\\milli\\metre"],
+                            covariance: [[1, 1], [1, 1]])
+      end
+
+      it "converts the other operand into its own units exactly" do
+        sum = single(1, "\\ohm") + single(1, "\\kilo\\ohm")
+        expect([sum.values, sum.units]).to eq([[BigDecimal(1001)], ["\\ohm"]])
+      end
+
+      it "scales the other operand's covariance by both factors" do
+        sum = single(100, "\\ohm", 9) +
+          single(BigDecimal("0.5"), "\\kilo\\ohm", BigDecimal("0.000016"))
+        expect(sum.covariance).to eq([[BigDecimal(25)]]) # 9 + 0.000016 * 1000²
+      end
+
+      it "converts each element by its own factor" do
+        expect((ohm_metre - kilo_ohm_milli_metre).values)
+          .to eq([BigDecimal(-999), BigDecimal("0.999")])
+      end
+
+      it "scales each covariance entry by both elements' factors" do
+        expect((ohm_metre - kilo_ohm_milli_metre).covariance)
+          .to eq([[BigDecimal(1_000_000), BigDecimal(1)],
+                  [BigDecimal(1), BigDecimal("0.000001")]])
+      end
+    end
+
+    it "raises UnitMismatchError naming both units for other dimensions" do
+      expect { single(1, "\\ohm") + single(1, "\\kelvin") }.to raise_error(
+        Dcc::QuantityMath::UnitMismatchError, /"\\\\ohm" vs "\\\\kelvin"/
+      )
+    end
+
+    it "raises UnitMismatchError when the vectors differ in length" do
+      other = described_class.new(values: [1], units: ["\\pascal"],
+                                  covariance: [[1]])
+      expect { pair + other }
+        .to raise_error(Dcc::QuantityMath::UnitMismatchError, /2 vs 1/)
+    end
   end
 
   describe "#-" do

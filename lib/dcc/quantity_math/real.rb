@@ -7,9 +7,13 @@ module Dcc
     # BigDecimal arithmetic on real-valued quantities with RSS uncertainty
     # propagation for add/sub and fractional propagation for mul/div.
     class Real < Quantity
+      # `other` is first converted into this quantity's unit with the exact
+      # unitsdb factor (`100 \ohm + 0.5 \kilo\ohm` is `600 \ohm`).
+      #
       # @return [Real]
+      # @raise [UnitMismatchError] when the units cannot be converted
       def +(other)
-        ensure_same_unit!(other)
+        other = convert_operand(other)
         Real.new(
           value: value + other.value,
           unit: unit,
@@ -18,8 +22,9 @@ module Dcc
       end
 
       # @return [Real]
+      # @raise [UnitMismatchError] when the units cannot be converted
       def -(other)
-        ensure_same_unit!(other)
+        other = convert_operand(other)
         Real.new(
           value: value - other.value,
           unit: unit,
@@ -61,13 +66,6 @@ module Dcc
       end
 
       private
-
-      def ensure_same_unit!(other)
-        return if same_unit?(other)
-
-        raise ::ArgumentError,
-              "unit mismatch: #{unit.inspect} vs #{other.unit.inspect}"
-      end
 
       # Root-sum-square for add/sub: σ_result = sqrt(σ1² + σ2²)
       def rss_uncertainty(other)

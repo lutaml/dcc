@@ -104,6 +104,31 @@ RSpec.describe Dcc::QuantityMath::Complex do
       )
       expect { z1 + other }.to raise_error(ArgumentError, /unit mismatch/)
     end
+
+    def ohmic(value, unit)
+      described_class.cartesian(
+        real: Dcc::QuantityMath::Real.new(value: value, unit: unit),
+        imag: Dcc::QuantityMath::Real.new(value: 0, unit: unit),
+      )
+    end
+
+    it "converts the other operand into its own unit exactly" do
+      sum = ohmic(100, "\\ohm") + ohmic(BigDecimal("0.5"), "\\kilo\\ohm")
+      expect([sum.to_c, sum.unit])
+        .to eq([Complex.rectangular(BigDecimal(600), BigDecimal(0)),
+                "\\ohm"])
+    end
+
+    it "converts the other operand when subtracting" do
+      diff = ohmic(600, "\\ohm") - ohmic(BigDecimal("0.5"), "\\kilo\\ohm")
+      expect(diff.real.value).to eq(BigDecimal(100))
+    end
+
+    it "raises UnitMismatchError naming both units for other dimensions" do
+      expect { ohmic(100, "\\ohm") + ohmic(1, "\\kelvin") }.to raise_error(
+        Dcc::QuantityMath::UnitMismatchError, /"\\\\ohm" vs "\\\\kelvin"/
+      )
+    end
   end
 
   describe "#-" do

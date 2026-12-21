@@ -26,6 +26,81 @@ RSpec.describe Dcc::QuantityMath::Real do
       other = described_class.new(value: 5, unit: "\\meter", uncertainty: 0.1)
       expect { ten_k + other }.to raise_error(ArgumentError, /unit mismatch/)
     end
+
+    context "with units of the same dimension" do
+      let(:ohms) { described_class.new(value: 100, unit: "\\ohm") }
+      let(:kilo_ohms) do
+        described_class.new(value: BigDecimal("0.5"), unit: "\\kilo\\ohm")
+      end
+
+      it "converts the other operand into its own unit exactly" do
+        sum = ohms + kilo_ohms
+        expect([sum.value, sum.unit]).to eq([BigDecimal(600), "\\ohm"])
+      end
+
+      it "keeps the left operand's unit when it is the larger one" do
+        sum = kilo_ohms + ohms
+        expect([sum.value, sum.unit])
+          .to eq([BigDecimal("0.6"), "\\kilo\\ohm"])
+      end
+
+      it "scales the other operand's uncertainty by the same factor" do
+        a = described_class.new(value: 100, unit: "\\ohm", uncertainty: 3)
+        b = described_class.new(value: BigDecimal("0.5"),
+                                unit: "\\kilo\\ohm",
+                                uncertainty: BigDecimal("0.004"))
+        expect((a + b).uncertainty).to eq(BigDecimal(5)) # sqrt(3² + 4²)
+      end
+
+      it "is exact when the product terminates though the factor does not" do
+        hour = described_class.new(value: 1, unit: "\\hour")
+        minute = described_class.new(value: 30, unit: "\\minute")
+        expect((hour + minute).value).to eq(BigDecimal("1.5"))
+      end
+
+      it "carries Infinity through the conversion as same-unit sums do" do
+        infinite = described_class.new(value: BigDecimal("Infinity"),
+                                       unit: "\\kilo\\ohm")
+        sum = ohms + infinite
+        expect([sum.value.infinite?, sum.unit]).to eq([1, "\\ohm"])
+      end
+
+      it "carries NaN through the conversion as same-unit sums do" do
+        nan = described_class.new(value: BigDecimal("NaN"),
+                                  unit: "\\kilo\\ohm",
+                                  uncertainty: BigDecimal("NaN"))
+        sum = ohms - nan
+        expect([sum.value.nan?, sum.unit]).to eq([true, "\\ohm"])
+      end
+
+      it "keeps CONVERSION_PRECISION digits for a non-terminating result" do
+        hour = described_class.new(value: 1, unit: "\\hour")
+        minute = described_class.new(value: 1, unit: "\\minute")
+        error = ((hour + minute).value - Rational(61, 60)).abs
+        expect(error).to be < BigDecimal("1e-28")
+      end
+    end
+
+    it "raises UnitMismatchError naming both units for other dimensions" do
+      ohms = described_class.new(value: 100, unit: "\\ohm")
+      expect { ohms + ten_k }.to raise_error(
+        Dcc::QuantityMath::UnitMismatchError,
+        /"\\\\ohm" vs "\\\\kelvin"/,
+      ) { |e| expect([e.left_unit, e.right_unit]).to eq(["\\ohm", "\\kelvin"]) }
+    end
+
+    it "refuses an interval-scale unit even of the same dimension" do
+      celsius = described_class.new(value: 1, unit: "\\degreeCelsius")
+      expect { ten_k + celsius }.to raise_error(
+        Dcc::QuantityMath::UnitMismatchError, /continuous_interval/
+      )
+    end
+
+    it "compares a quantity without a unit to one with a unit as mismatched" do
+      bare = described_class.new(value: 1)
+      expect { bare + ten_k }
+        .to raise_error(Dcc::QuantityMath::UnitMismatchError)
+    end
   end
 
   describe "#-" do
@@ -33,6 +108,34 @@ RSpec.describe Dcc::QuantityMath::Real do
       diff = twenty_k - ten_k
       expect(diff.value).to eq(BigDecimal(10))
       expect(diff.uncertainty).to be_a(BigDecimal)
+    end
+
+    it "converts the other operand into its own unit" do
+      ohms = described_class.new(value: 600, unit: "\\ohm")
+      kilo_ohms = described_class.new(value: BigDecimal("0.5"),
+                                      unit: "\\kilo\\ohm")
+      expect((ohms - kilo_ohms).value).to eq(BigDecimal(100))
+    end
+
+    it "raises UnitMismatchError for other dimensions" do
+      ohms = described_class.new(value: 100, unit: "\\ohm")
+      expect { ohms - ten_k }
+        .to raise_error(Dcc::QuantityMath::UnitMismatchError, /\\kelvin/)
+    end
+  end
+
+  describe "#same_unit?" do
+    it "compares dimensions, not strings" do
+      ohms = described_class.new(value: 1, unit: "\\ohm")
+      kilo_ohms = described_class.new(value: 1, unit: "\\kilo\\ohm")
+      expect([ohms.same_unit?(kilo_ohms), ohms.same_unit?(ten_k)])
+        .to eq([true, false])
+    end
+
+    it "does not resolve identical unit strings" do
+      allow(Dcc::Si::UnitResolver).to receive(:resolve)
+      ten_k.same_unit?(twenty_k)
+      expect(Dcc::Si::UnitResolver).not_to have_received(:resolve)
     end
   end
 
