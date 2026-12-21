@@ -573,8 +573,8 @@ RSpec.describe Dcc::Migrate do
 
   # `Dcc.migrate` transforms the source XML, so a construct the v2 model
   # cannot round-trip still reaches the transform. descriptionData is the
-  # worked case: the v2 model drops it, and the transform rewrites it to
-  # description/file, which the v3 model does preserve.
+  # worked case: the v2 model does not map it, and the transform rewrites it
+  # to description/file, which the v3 model does preserve.
   describe "migrating source XML rather than a re-serialized model" do
     let(:coverage_xml) do
       File.read(fixtures_path("migrate", "v2_full_coverage.xml"))
@@ -596,12 +596,15 @@ RSpec.describe Dcc::Migrate do
       expect(attachment_census(migrated.to_xml)).to eq(file: 2, data: 2)
     end
 
-    it "loses them when handed a parsed model instead" do
+    # The v2 model still has no mapping for descriptionData, but lutaml
+    # (>= 0.12.20) carries unmapped children through as raw content, so a
+    # parsed model re-serializes them and the transform still sees them.
+    it "keeps them when handed a parsed model instead" do
       migrated = silence_stderr do
         Dcc.migrate(Dcc.parse(coverage_xml), from: "2.3.0", to: "3.3.0")
       end
 
-      expect(attachment_census(migrated.to_xml)).to eq(file: 0, data: 0)
+      expect(attachment_census(migrated.to_xml)).to eq(file: 2, data: 2)
     end
 
     it "reports every loss on the source-XML path" do
