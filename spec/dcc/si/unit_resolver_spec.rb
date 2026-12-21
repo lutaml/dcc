@@ -119,4 +119,25 @@ RSpec.describe Dcc::Si::UnitResolver do
     expect { described_class.load_dependencies! }
       .to raise_error(Dcc::MissingDependencyError, /'unitsml' gem is required/)
   end
+
+  context "when unitsml is not installed and nothing is loaded yet" do
+    around do |example|
+      loaded = described_class.instance_variable_get(:@artifact)
+      described_class.instance_variable_set(:@artifact, nil)
+      example.run
+    ensure
+      described_class.instance_variable_set(:@artifact, loaded)
+    end
+
+    before do
+      hide_const("Parsanol")
+      allow(described_class).to receive(:require).with("unitsml")
+        .and_raise(LoadError)
+    end
+
+    it "raises the clear error from resolve, not a NameError" do
+      expect { resolve("\\metre") }
+        .to raise_error(Dcc::MissingDependencyError, /'unitsml' gem/)
+    end
+  end
 end

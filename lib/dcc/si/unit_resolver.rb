@@ -77,10 +77,20 @@ module Dcc
       end
 
       def resolve(expression)
-        tree = self.class.artifact.parse("expression", expression)
+        # Loaded before parse's rescue names ::Parsanol, so a missing gem
+        # surfaces as MissingDependencyError, not NameError.
+        artifact = self.class.artifact
+        tree = parse(artifact, expression)
+        return tree if tree.is_a?(Refusal)
         return DeclaredNonSi.new(expression: expression) if tree.is_a?(Hash)
 
         Resolution.new(expression, tree, self.class.index).call
+      end
+
+      private
+
+      def parse(artifact, expression)
+        artifact.parse("expression", expression)
       rescue ::Parsanol::ParseFailed => e
         Refusal.new(expression: expression, token: expression,
                     reason: :unparseable, message: e.message)
