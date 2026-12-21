@@ -44,6 +44,40 @@ module Dcc
     autoload :Matrix, "dcc/quantity_math/matrix"
     autoload :Complex, "dcc/quantity_math/complex"
 
+    # BigDecimal times an exact Rational unit factor, without rounding when
+    # the product has a finite decimal form; otherwise rounded to
+    # CONVERSION_PRECISION significant digits.
+    #
+    # @param decimal [BigDecimal]
+    # @param factor [Rational, Integer]
+    # @return [BigDecimal]
+    def self.scale_decimal(decimal, factor)
+      product = decimal.to_r * factor
+      digits = terminating_digits(product.denominator)
+      return BigDecimal(product, CONVERSION_PRECISION) unless digits
+
+      scaled = product.numerator * ((10**digits) / product.denominator)
+      BigDecimal("#{scaled}e-#{digits}")
+    end
+
+    # The k for which `denominator` divides 10**k, or nil if none does.
+    def self.terminating_digits(denominator)
+      rest, twos = strip_factor(denominator, 2)
+      rest, fives = strip_factor(rest, 5)
+      rest == 1 ? [twos, fives].max : nil
+    end
+
+    # `[n / prime**k, k]` for the largest k with prime**k dividing n.
+    def self.strip_factor(number, prime)
+      count = 0
+      while (number % prime).zero?
+        number /= prime
+        count += 1
+      end
+      [number, count]
+    end
+    private_class_method :terminating_digits, :strip_factor
+
     # Runs `block` with an unlimited BigDecimal precision, restoring the
     # caller's `BigDecimal.limit` on the way out (including when the block
     # raises). Everything feeding a covariance matrix goes through here: a

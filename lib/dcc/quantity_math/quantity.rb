@@ -16,6 +16,18 @@ module Dcc
 
       attr_reader :value, :unit, :uncertainty
 
+      # Exact factor turning a value in `from` into a value in `to`; the
+      # shared check `Matrix` and `Complex` use per element.
+      #
+      # @param to [String, nil] siunitx expression
+      # @param from [String, nil] siunitx expression
+      # @return [Rational]
+      # @raise [UnitMismatchError] when the units cannot be converted
+      def self.conversion_factor(to:, from:)
+        new(value: 0, unit: to)
+          .conversion_factor_from(new(value: 0, unit: from))
+      end
+
       # @param value [BigDecimal, Numeric]
       # @param unit [String, nil] siunitx expression
       # @param uncertainty [BigDecimal, Numeric, nil] 1σ absolute uncertainty
@@ -135,32 +147,8 @@ module Dcc
         end
       end
 
-      # BigDecimal times an exact Rational, without rounding when the
-      # product has a finite decimal form.
       def scale_decimal(decimal, factor)
-        product = decimal.to_r * factor
-        digits = terminating_digits(product.denominator)
-        return BigDecimal(product, CONVERSION_PRECISION) unless digits
-
-        scaled = product.numerator * ((10**digits) / product.denominator)
-        BigDecimal("#{scaled}e-#{digits}")
-      end
-
-      # The k for which `denominator` divides 10**k, or nil if none does.
-      def terminating_digits(denominator)
-        rest, twos = strip_factor(denominator, 2)
-        rest, fives = strip_factor(rest, 5)
-        rest == 1 ? [twos, fives].max : nil
-      end
-
-      # `[n / prime**k, k]` for the largest k with prime**k dividing n.
-      def strip_factor(number, prime)
-        count = 0
-        while (number % prime).zero?
-          number /= prime
-          count += 1
-        end
-        [number, count]
+        QuantityMath.scale_decimal(decimal, factor)
       end
     end
   end

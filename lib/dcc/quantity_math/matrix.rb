@@ -39,18 +39,22 @@ module Dcc
                  uncertainty: covariance[index][index].sqrt(SQRT_PRECISION))
       end
 
-      # Assumes independence from `other`.
+      # Assumes independence from `other`. Each element of `other` is first
+      # converted into this matrix's unit for that element, with the exact
+      # unitsdb factor (see `Quantity.conversion_factor`).
+      #
       # @return [Matrix]
+      # @raise [UnitMismatchError] when an element's units cannot be
+      #   converted, or the vectors differ in length
       def +(other)
-        ensure_same_units!(other)
-        combine(other) { |a, b| a + b }
+        combine(convert_operand(other)) { |a, b| a + b }
       end
 
       # Assumes independence from `other`.
       # @return [Matrix]
+      # @raise [UnitMismatchError] as for `+`
       def -(other)
-        ensure_same_units!(other)
-        combine(other) { |a, b| a - b }
+        combine(convert_operand(other)) { |a, b| a - b }
       end
 
       # Law of propagation of uncertainty: `C_y = J C J^T`.
@@ -91,13 +95,38 @@ module Dcc
         )
       end
 
-      # A matching unit vector implies a matching length, so this also guards
-      # the element-wise zips.
-      def ensure_same_units!(other)
-        return if units == other.units
+      # `other` in this matrix's units: element i scaled by f_i, covariance
+      # entry (i, j) by f_i * f_j. The length check also guards the
+      # element-wise zips in `combine`.
+      def convert_operand(other)
+        ensure_same_length!(other)
+        factors = units.zip(other.units).map do |to, from|
+          Quantity.conversion_factor(to: to, from: from)
+        end
+        return other if factors.all?(1)
 
-        raise ::ArgumentError,
-              "unit mismatch: #{units.inspect} vs #{other.units.inspect}"
+        Matrix.new(values: scale_values(other.values, factors), units: units,
+                   covariance: scale_covariance(other.covariance, factors))
+      end
+
+      def ensure_same_length!(other)
+        return if units.size == other.units.size
+
+        raise UnitMismatchError.new(
+          units, other.units, "#{units.size} vs #{other.units.size} elements"
+        )
+      end
+
+      def scale_values(values, factors)
+        values.zip(factors).map { |v, f| QuantityMath.scale_decimal(v, f) }
+      end
+
+      def scale_covariance(covariance, factors)
+        covariance.each_with_index.map do |row, i|
+          row.each_with_index.map do |entry, j|
+            QuantityMath.scale_decimal(entry, factors[i] * factors[j])
+          end
+        end
       end
 
       # Negative indices would otherwise wrap silently, and an over-large one
