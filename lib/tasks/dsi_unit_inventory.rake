@@ -64,9 +64,52 @@ module DsiUnitInventory
   def to_yaml(inventory = build)
     YAML.dump(inventory)
   end
+
+  # Coverage of the inventory (lutaml/dcc#32): every token is parsed and
+  # resolved against unitsdb, and recorded as resolved, declared (a `|`
+  # non-SI unit, kept as written) or an erratum (with the reason it could
+  # not be grounded). Run `rake dsi_unit_coverage` to regenerate
+  # data/dsi_unit_coverage.yml. Needs the unitsml gem.
+  module Coverage
+    OUTPUT = File.expand_path("../../data/dsi_unit_coverage.yml", __dir__)
+
+    module_function
+
+    def build(tokens = DsiUnitInventory.build.keys)
+      require File.expand_path("../dcc", __dir__)
+      tokens.to_h { |token| [token, entry(token)] }
+    end
+
+    def entry(token)
+      result = Dcc::Si::UnitResolver.resolve(token)
+      case result
+      when Dcc::Si::ResolvedUnit then resolved(result)
+      when Dcc::Si::DeclaredNonSi then { "status" => "declared" }
+      else
+        { "status" => "erratum", "reason" => result.reason.to_s,
+          "detail" => result.to_s }
+      end
+    end
+
+    def resolved(unit)
+      { "status" => "resolved", "unitsdb_ids" => unit.unitsdb_ids,
+        "dimension" => unit.dimension_string, "factor" => unit.factor.to_s,
+        "scale" => unit.scale }
+    end
+
+    def to_yaml(coverage = build)
+      YAML.dump(coverage)
+    end
+  end
 end
 
 desc "Regenerate data/dsi_unit_inventory.yml from spec/fixtures"
 task :dsi_unit_inventory do
   File.write(DsiUnitInventory::OUTPUT, DsiUnitInventory.to_yaml)
+end
+
+desc "Regenerate data/dsi_unit_coverage.yml from data/dsi_unit_inventory.yml"
+task :dsi_unit_coverage do
+  File.write(DsiUnitInventory::Coverage::OUTPUT,
+             DsiUnitInventory::Coverage.to_yaml)
 end

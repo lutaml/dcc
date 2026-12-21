@@ -1,0 +1,1580 @@
+---
+HRC:
+  status: erratum
+  reason: unparseable
+  detail: 'HRC: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+"\\ampere":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere hour":
+  status: erratum
+  reason: unparseable
+  detail: "\\ampere hour: Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a],
+    '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char 8."
+"\\ampere\\ampere":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\ampere\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  - u:kelvin
+  dimension: I Θ
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\radian":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  - u:radian
+  dimension: I
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{+0.5}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I^1/2
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{+0}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{-0.5}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I^-1/2
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{-005}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I^-5
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{-0}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\tothe{0.2}":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  dimension: I^1/5
+  factor: 1/1
+  scale: continuous_ratio
+"\\ampere\\volt":
+  status: resolved
+  unitsdb_ids:
+  - u:ampere
+  - u:volt
+  dimension: L^2 M T^-3
+  factor: 1/1
+  scale: continuous_ratio
+"\\angstrom":
+  status: erratum
+  reason: no_conversion
+  detail: "\\angstrom: unitsdb gives angstrom no conversion factor"
+"\\arcminute":
+  status: erratum
+  reason: no_conversion
+  detail: "\\arcminute: unitsdb gives arc_minute no conversion factor"
+"\\arcminute\\tothe{1}":
+  status: erratum
+  reason: no_conversion
+  detail: "\\arcminute: unitsdb gives arc_minute no conversion factor"
+"\\arcsecond":
+  status: erratum
+  reason: no_conversion
+  detail: "\\arcsecond: unitsdb gives arc_second no conversion factor"
+"\\arcsecond\\tothe{1}":
+  status: erratum
+  reason: no_conversion
+  detail: "\\arcsecond: unitsdb gives arc_second no conversion factor"
+"\\astronomicalunit":
+  status: erratum
+  reason: no_conversion
+  detail: "\\astronomicalunit: unitsdb gives astronomical_unit no conversion factor"
+"\\atomicmassunit":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\atomicmassunit: no unitsdb unit for \\atomicmassunit"
+"\\atomicunittime":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\atomicunittime: no unitsdb unit for \\atomicunittime"
+"\\atto\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:atto
+  - u:meter
+  dimension: L
+  factor: 1/1000000000000000000
+  scale: continuous_ratio
+"\\bar":
+  status: resolved
+  unitsdb_ids:
+  - u:bar
+  dimension: L^-1 M T^-2
+  factor: 100000/1
+  scale: continuous_ratio
+"\\bar\\bar":
+  status: resolved
+  unitsdb_ids:
+  - u:bar
+  dimension: L^-2 M^2 T^-4
+  factor: 10000000000/1
+  scale: continuous_ratio
+"\\barel of oil":
+  status: erratum
+  reason: unparseable
+  detail: "\\barel of oil: Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a],
+    '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char 7."
+"\\barn":
+  status: erratum
+  reason: no_conversion
+  detail: "\\barn: unitsdb gives barn no conversion factor"
+"\\becquerel":
+  status: resolved
+  unitsdb_ids:
+  - u:becquerel
+  dimension: T^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\bel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\bel: unitsdb gives bel no conversion factor"
+"\\bohr":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\bohr: no unitsdb unit for \\bohr"
+"\\candela":
+  status: resolved
+  unitsdb_ids:
+  - u:candela
+  dimension: J
+  factor: 1/1
+  scale: continuous_ratio
+"\\centi\\arcsecond":
+  status: erratum
+  reason: no_conversion
+  detail: "\\centi\\arcsecond: unitsdb gives arc_second no conversion factor"
+"\\centi\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:centi
+  - u:meter
+  dimension: L
+  factor: 1/100
+  scale: continuous_ratio
+"\\centi\\metre\\tothe{3}":
+  status: resolved
+  unitsdb_ids:
+  - p:centi
+  - u:meter
+  dimension: L^3
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\clight":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\clight: no unitsdb unit for \\clight"
+"\\coulomb":
+  status: resolved
+  unitsdb_ids:
+  - u:coulomb
+  dimension: T I
+  factor: 1/1
+  scale: continuous_ratio
+"\\dalton":
+  status: erratum
+  reason: no_conversion
+  detail: "\\dalton: unitsdb gives dalton no conversion factor"
+"\\day":
+  status: resolved
+  unitsdb_ids:
+  - u:day
+  dimension: T
+  factor: 86400/1
+  scale: continuous_ratio
+"\\deca\\kilogram":
+  status: resolved
+  unitsdb_ids:
+  - p:deka
+  - u:kilogram
+  dimension: M
+  factor: 10/1
+  scale: continuous_ratio
+"\\deca\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:deka
+  - u:meter
+  dimension: L
+  factor: 10/1
+  scale: continuous_ratio
+"\\deci\\bel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\deci\\bel: unitsdb gives bel no conversion factor"
+"\\deci\\decibel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\deci\\decibel: unitsdb gives decibel no conversion factor"
+"\\deci\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:deci
+  - u:meter
+  dimension: L
+  factor: 1/10
+  scale: continuous_ratio
+"\\decibel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\decibel: unitsdb gives decibel no conversion factor"
+"\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degreeCelsius":
+  status: resolved
+  unitsdb_ids:
+  - u:degree_Celsius
+  dimension: Θ
+  factor: 1/1
+  scale: continuous_interval
+"\\degree\\ampere":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degree\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degree\\metre":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degree\\radian":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degree\\tothe{1}":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degree\\volt":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\degreecelsius":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\degreecelsius: no unitsdb unit for \\degreecelsius"
+"\\electronmass":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\electronmass: no unitsdb unit for \\electronmass"
+"\\electronvolt":
+  status: erratum
+  reason: no_conversion
+  detail: "\\electronvolt: unitsdb gives electronvolt no conversion factor"
+"\\electronvolt\\metre\\tothe{2}\\ampere\\tothe{-1}\\dalton\\hecto\\second\\tothe{-2}":
+  status: erratum
+  reason: no_conversion
+  detail: "\\electronvolt: unitsdb gives electronvolt no conversion factor"
+"\\elementarycharge":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\elementarycharge: no unitsdb unit for \\elementarycharge"
+"\\exa\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:exa
+  - u:meter
+  dimension: L
+  factor: 1000000000000000000/1
+  scale: continuous_ratio
+"\\farad":
+  status: resolved
+  unitsdb_ids:
+  - u:farad
+  dimension: L^-2 M^-1 T^4 I^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\femto\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:femto
+  - u:meter
+  dimension: L
+  factor: 1/1000000000000000
+  scale: continuous_ratio
+"\\femto\\one":
+  status: erratum
+  reason: no_conversion
+  detail: "\\femto\\one: unitsdb gives one no conversion factor"
+"\\giga\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:giga
+  - u:meter
+  dimension: L
+  factor: 1000000000/1
+  scale: continuous_ratio
+"\\gon":
+  status: erratum
+  reason: no_conversion
+  detail: "\\gon: unitsdb gives gon no conversion factor"
+"\\gram":
+  status: resolved
+  unitsdb_ids:
+  - u:gram
+  dimension: M
+  factor: 1/1000
+  scale: continuous_ratio
+"\\gray":
+  status: resolved
+  unitsdb_ids:
+  - u:gray
+  dimension: L^2 T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\hartree":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\hartree: no unitsdb unit for \\hartree"
+"\\hectare":
+  status: erratum
+  reason: no_conversion
+  detail: "\\hectare: unitsdb gives hectare no conversion factor"
+"\\hecto\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:hecto
+  - u:meter
+  dimension: L
+  factor: 100/1
+  scale: continuous_ratio
+"\\hecto\\pascal":
+  status: resolved
+  unitsdb_ids:
+  - p:hecto
+  - u:pascal
+  dimension: L^-1 M T^-2
+  factor: 100/1
+  scale: continuous_ratio
+"\\henry":
+  status: resolved
+  unitsdb_ids:
+  - u:henry
+  dimension: L^2 M T^-2 I^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\hertz":
+  status: resolved
+  unitsdb_ids:
+  - u:hertz
+  dimension: T^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\hour":
+  status: resolved
+  unitsdb_ids:
+  - u:hour
+  dimension: T
+  factor: 3600/1
+  scale: continuous_ratio
+"\\joule":
+  status: resolved
+  unitsdb_ids:
+  - u:joule
+  dimension: L^2 M T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\joule\\joule":
+  status: resolved
+  unitsdb_ids:
+  - u:joule
+  dimension: L^4 M^2 T^-4
+  factor: 1/1
+  scale: continuous_ratio
+"\\joule\\kelvin\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:joule
+  - u:kelvin
+  dimension: L^2 M T^-2 Θ^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\katal":
+  status: resolved
+  unitsdb_ids:
+  - u:katal
+  dimension: T^-1 N
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  dimension: Θ
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin\\ampere":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  - u:ampere
+  dimension: I Θ
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  dimension: Θ^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  dimension: Θ^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  dimension: Θ^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\kelvin\\tothe{2}\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kelvin\\tothe{2}\\tothe{-2}: Failed to match: expected one of [[\\x41-\\x5a],
+    [\\x61-\\x7a]] at line 1 char 23."
+"\\kiloGram\\metre\\tothe{2}\\ampere\\tothE{-1}\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kiloGram\\metre\\tothe{2}\\ampere\\tothE{-1}\\second\\tothe{-2}: Failed
+    to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a], '\\squared', '\\cubed',
+    '\\tothe', '\\per', '\\'] at line 1 char 38."
+"\\kilo\\bel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\kilo\\bel: unitsdb gives bel no conversion factor"
+"\\kilo\\electronvolt":
+  status: erratum
+  reason: no_conversion
+  detail: "\\kilo\\electronvolt: unitsdb gives electronvolt no conversion factor"
+"\\kilo\\electronvolt\\kilo\\electronvolt":
+  status: erratum
+  reason: no_conversion
+  detail: "\\kilo\\electronvolt: unitsdb gives electronvolt no conversion factor"
+"\\kilo\\gram":
+  status: resolved
+  unitsdb_ids:
+  - p:kilo
+  - u:gram
+  dimension: M
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilo\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:kilo
+  - u:meter
+  dimension: L
+  factor: 1000/1
+  scale: continuous_ratio
+"\\kilo\\metre\\hour\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:kilo
+  - u:meter
+  - u:hour
+  dimension: L T^-1
+  factor: 5/18
+  scale: continuous_ratio
+"\\kilo\\ohm":
+  status: resolved
+  unitsdb_ids:
+  - p:kilo
+  - u:ohm
+  dimension: L^2 M T^-3 I^-2
+  factor: 1000/1
+  scale: continuous_ratio
+"\\kilog ram\\metre\\tothe {2}\\micro\\ampere\\tothe{-1}\\he cto\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilog ram\\metre\\tothe {2}\\micro\\ampere\\tothe{-1}\\he cto\\second\\tothe{-2}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a], '\\squared', '\\cubed',
+    '\\tothe', '\\per', '\\'] at line 1 char 7."
+"\\kilogram":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  dimension: M
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram   \\metre\\tothe{2}   \\micro    \\ampere\\tothe{   -1}\\second \\tothe{-2   }":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram   \\metre\\tothe{2}   \\micro    \\ampere\\tothe{   -1}\\second
+    \\tothe{-2   }: Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a],
+    '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char 10."
+"\\kilogram\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  dimension: L M
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{-3}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  dimension: L^-3 M
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{0.5}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - u:ampere
+  - u:second
+  dimension: L^1/2 M T^-2 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{2.0 2}\\micro\\ampere\\tothe{  -1   }":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2.0 2}\\micro\\ampere\\tothe{  -1   }: Failed
+    to match: expected one of [[\\x30-\\x39], '}'] at line 1 char 26."
+"\\kilogram\\metre\\tothe{2.0000}\\micro\\ampere\\tothe{-001}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - p:micro
+  - u:ampere
+  dimension: L^2 M I^-1
+  factor: 1000000/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{2.5}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2.324}":
+  status: erratum
+  reason: inexact_factor
+  detail: "\\hecto\\second: 100/1 to the power -581/250 is not a rational number"
+"\\kilogram\\metre\\tothe{2/3}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2/3}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}:
+    Failed to match: expected one of [[\\x30-\\x39], '.', '}'] at line 1 char 24."
+"\\kilogram\\metre\\tothe{2e2}\\micro\\ampere\\tothe{-1}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2e2}\\micro\\ampere\\tothe{-1}: Failed to match:
+    expected one of [[\\x30-\\x39], '.', '}'] at line 1 char 24."
+"\\kilogram\\metre\\tothe{2}+\\ampere\\tothe{-1}-\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}+\\ampere\\tothe{-1}-\\second\\tothe{-2}: Failed
+    to match: expected one of ['\\per', '\\', '\\squared', '\\cubed', '\\tothe'] at
+    line 1 char 25."
+"\\kilogram\\metre\\tothe{2}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - u:ampere
+  - u:second
+  dimension: L^2 M T^-2 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{2}\\ampere\\tothe{-2}\\second\\tothe{-3}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - u:ampere
+  - u:second
+  dimension: L^2 M T^-3 I^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{}:
+    Failed to match: expected one of ['+', '-', [\\x30-\\x39]] at line 1 char 68."
+"\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{\\metre}\\hecto\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{\\metre}\\hecto\\second\\tothe{-2}:
+    Failed to match: expected one of ['+', '-', [\\x30-\\x39]] at line 1 char 45."
+"\\kilogram\\metre\\tothe{2}\\micro\\nano\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}\\micro\\nano\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char
+    36."
+"\\kilogram\\metre\\tothe{2}\\micro\\per\\ampere/\\hecto\\second\\tothe{2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}\\micro\\per\\ampere/\\hecto\\second\\tothe{2}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char
+    35."
+"\\kilogram\\metre\\tothe{2}\\micro\\tothe{-1}\\milli\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{2}\\micro\\tothe{-1}\\milli\\ampere\\tothe{-1}\\second\\tothe{-2}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char
+    37."
+"\\kilogram\\metre\\tothe{2}\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - u:second
+  dimension: L^2 M T^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{2}\\second\\tothe{-3}\\ampere\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:kilogram
+  - u:meter
+  - u:second
+  - u:ampere
+  dimension: L^2 M T^-3 I^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\kilogram\\metre\\tothe{{2}}\\micro\\ampere\\tothe{{-1}\\hecto\\second\\tothe{-2}}":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilogram\\metre\\tothe{{2}}\\micro\\ampere\\tothe{{-1}\\hecto\\second\\tothe{-2}}:
+    Failed to match: expected one of ['+', '-', [\\x30-\\x39]] at line 1 char 23."
+"\\kilowatt hour":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilowatt hour: Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a],
+    '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char 10."
+"\\kilowatt hour\\kilowatt hour":
+  status: erratum
+  reason: unparseable
+  detail: "\\kilowatt hour\\kilowatt hour: Failed to match: expected one of [[\\x41-\\x5a],
+    [\\x61-\\x7a], '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char
+    10."
+"\\knot":
+  status: erratum
+  reason: no_conversion
+  detail: "\\knot: unitsdb gives knot no conversion factor"
+"\\liter":
+  status: resolved
+  unitsdb_ids:
+  - u:liter
+  dimension: L^3
+  factor: 1/1000
+  scale: continuous_ratio
+"\\litre":
+  status: resolved
+  unitsdb_ids:
+  - u:liter
+  dimension: L^3
+  factor: 1/1000
+  scale: continuous_ratio
+"\\lumen":
+  status: resolved
+  unitsdb_ids:
+  - u:lumen
+  dimension: J
+  factor: 1/1
+  scale: continuous_ratio
+"\\lux":
+  status: resolved
+  unitsdb_ids:
+  - u:lux
+  dimension: L^-2 J
+  factor: 1/1
+  scale: continuous_ratio
+"\\mega\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:mega
+  - u:meter
+  dimension: L
+  factor: 1000000/1
+  scale: continuous_ratio
+"\\meter":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: L
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: L
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre83576":
+  status: erratum
+  reason: unparseable
+  detail: "\\metre83576: Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a],
+    '\\squared', '\\cubed', '\\tothe', '\\per', '\\'] at line 1 char 7."
+"\\metre\\\\tothe{2}\\ampere\\tothe{-1}\\\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\metre\\\\tothe{2}\\ampere\\tothe{-1}\\\\second\\tothe{-2}: Failed to
+    match: expected one of ['quecto', 'ronto', 'yocto', 'zepto', 'atto', 'femto',
+    'pico', 'nano', 'micro', 'milli', 'centi', 'deci', 'deca', 'deka', 'hecto', 'kilo',
+    'mega', 'giga', 'tera', 'peta', 'exa', 'zetta', 'yotta', 'ronna', 'quetta', [\\x41-\\x5a],
+    [\\x61-\\x7a]] at line 1 char 8."
+"\\metre\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\metre\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: L^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\metre\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\radian":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:radian
+  dimension: L
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\second":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:second
+  dimension: L T
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:second
+  dimension: L T^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:second
+  dimension: L T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\tothe{-1}\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\tothe{0,5}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\metre\\tothe{0,5}\\ampere\\tothe{-1}\\second\\tothe{-2}: Failed to match:
+    expected one of [[\\x30-\\x39], '.', '}'] at line 1 char 15."
+"\\metre\\tothe{0}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\tothe{2\\kilogram}\\ampere\\tothe{-1}\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\metre\\tothe{2\\kilogram}\\ampere\\tothe{-1}\\second\\tothe{-2}: Failed
+    to match: expected one of [[\\x30-\\x39], '.', '}'] at line 1 char 15."
+"\\metre\\tothe{2}\\ampere\\tothe{-1}\\second\\tothe{-2}\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\metre\\tothe{2}\\ampere\\tothe{-1}\\second\\tothe{-2}\\tothe{-2}: Failed
+    to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char 56."
+"\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:kilogram
+  - u:second
+  dimension: L^2 M T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}\\metre\\tothe{2}\\kilogram\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  - u:kilogram
+  - u:second
+  dimension: L^4 M^2 T^-4
+  factor: 1/1
+  scale: continuous_ratio
+"\\metre\\tothe{3}":
+  status: resolved
+  unitsdb_ids:
+  - u:meter
+  dimension: L^3
+  factor: 1/1
+  scale: continuous_ratio
+"\\micro\\arcminute":
+  status: erratum
+  reason: no_conversion
+  detail: "\\micro\\arcminute: unitsdb gives arc_minute no conversion factor"
+"\\micro\\mega\\ampere":
+  status: erratum
+  reason: unparseable
+  detail: "\\micro\\mega\\ampere: Failed to match: expected one of [[\\x41-\\x5a],
+    [\\x61-\\x7a]] at line 1 char 12."
+"\\micro\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:micro
+  - u:meter
+  dimension: L
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\micro\\radian":
+  status: resolved
+  unitsdb_ids:
+  - p:micro
+  - u:radian
+  dimension: '1'
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\micro\\radian\\tothe{1}":
+  status: resolved
+  unitsdb_ids:
+  - p:micro
+  - u:radian
+  dimension: '1'
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\milli\\bar":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:bar
+  dimension: L^-1 M T^-2
+  factor: 100/1
+  scale: continuous_ratio
+"\\milli\\day":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:day
+  dimension: T
+  factor: 432/5
+  scale: continuous_ratio
+"\\milli\\decibel":
+  status: erratum
+  reason: no_conversion
+  detail: "\\milli\\decibel: unitsdb gives decibel no conversion factor"
+"\\milli\\degreecelsius":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\degreecelsius: no unitsdb unit for \\degreecelsius"
+"\\milli\\gram":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:gram
+  dimension: M
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\milli\\hour":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:hour
+  dimension: T
+  factor: 18/5
+  scale: continuous_ratio
+"\\milli\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:kelvin
+  dimension: Θ
+  factor: 1/1000
+  scale: continuous_ratio
+"\\milli\\kelvin\\milli\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:kelvin
+  dimension: Θ^2
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\milli\\kilogram":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:kilogram
+  dimension: M
+  factor: 1/1000
+  scale: continuous_ratio
+"\\milli\\kilogram\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:kilogram
+  - u:meter
+  - p:micro
+  - u:ampere
+  - p:hecto
+  - u:second
+  dimension: L^2 M T^-2 I^-1
+  factor: 1/10
+  scale: continuous_ratio
+"\\milli\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  dimension: L
+  factor: 1/1000
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{+0}\\nano\\second\\tothe{-0}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{-0}\\nano\\second\\tothe{-0}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{-1}\\nano\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: L^-1 T^-1
+  factor: 1000000000000/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{0}\\nano\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: T^-1
+  factor: 1000000000/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{0}\\nano\\second\\tothe{0}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: L^2 T^-1
+  factor: 1000/1
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{0}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: L^2
+  factor: 1/1000000
+  scale: continuous_ratio
+"\\milli\\metre\\tothe{2}\\nano\\second\\tothe{1}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:meter
+  - p:nano
+  - u:second
+  dimension: L^2 T
+  factor: 1/1000000000000000
+  scale: continuous_ratio
+"\\milli\\minute":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:minute
+  dimension: T
+  factor: 3/50
+  scale: continuous_ratio
+"\\milli\\mmhg":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\mmhg: no unitsdb unit for \\mmhg"
+"\\milli\\one":
+  status: erratum
+  reason: no_conversion
+  detail: "\\milli\\one: unitsdb gives one no conversion factor"
+"\\milli\\volt":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:volt
+  dimension: L^2 M T^-3 I^-1
+  factor: 1/1000
+  scale: continuous_ratio
+"\\milli\\volt\\second\\tothe{2}\\metre\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:milli
+  - u:volt
+  - u:second
+  - u:meter
+  dimension: L M T^-1 I^-1
+  factor: 1/1000
+  scale: continuous_ratio
+"\\millimetre\\tothe{2}\\ampere\\tothe{-1}\\second^-2":
+  status: erratum
+  reason: unparseable
+  detail: "\\millimetre\\tothe{2}\\ampere\\tothe{-1}\\second^-2: Failed to match:
+    expected one of [[\\x41-\\x5a], [\\x61-\\x7a], '\\squared', '\\cubed', '\\tothe',
+    '\\per', '\\'] at line 1 char 45."
+"\\minute":
+  status: resolved
+  unitsdb_ids:
+  - u:minute
+  dimension: T
+  factor: 60/1
+  scale: continuous_ratio
+"\\mmHg":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\mmHg: no unitsdb unit for \\mmHg"
+"\\mmhg":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\mmhg: no unitsdb unit for \\mmhg"
+"\\mole":
+  status: resolved
+  unitsdb_ids:
+  - u:mole
+  dimension: "N"
+  factor: 1/1
+  scale: continuous_ratio
+"\\mole\\one":
+  status: erratum
+  reason: no_conversion
+  detail: "\\one: unitsdb gives one no conversion factor"
+"\\nano\\candela":
+  status: resolved
+  unitsdb_ids:
+  - p:nano
+  - u:candela
+  dimension: J
+  factor: 1/1000000000
+  scale: continuous_ratio
+"\\nano\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\nano\\degree: unitsdb gives arc_degree no conversion factor"
+"\\nano\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:nano
+  - u:meter
+  dimension: L
+  factor: 1/1000000000
+  scale: continuous_ratio
+"\\naturalunittime":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\naturalunittime: no unitsdb unit for \\naturalunittime"
+"\\nauticalmile":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\nauticalmile: no unitsdb unit for \\nauticalmile"
+"\\neper":
+  status: erratum
+  reason: no_conversion
+  detail: "\\neper: unitsdb gives neper no conversion factor"
+"\\newton":
+  status: resolved
+  unitsdb_ids:
+  - u:newton
+  dimension: L M T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\newton\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:newton
+  - u:second
+  dimension: L M T^-3
+  factor: 1/1
+  scale: continuous_ratio
+"\\ohm":
+  status: resolved
+  unitsdb_ids:
+  - u:ohm
+  dimension: L^2 M T^-3 I^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\one":
+  status: erratum
+  reason: no_conversion
+  detail: "\\one: unitsdb gives one no conversion factor"
+"\\one\\minute\\arcsecond":
+  status: erratum
+  reason: no_conversion
+  detail: "\\one: unitsdb gives one no conversion factor"
+"\\one\\one":
+  status: erratum
+  reason: no_conversion
+  detail: "\\one: unitsdb gives one no conversion factor"
+"\\one\\tothe{5}":
+  status: erratum
+  reason: no_conversion
+  detail: "\\one: unitsdb gives one no conversion factor"
+"\\ounce":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\ounce: no unitsdb unit for \\ounce"
+"\\pascal":
+  status: resolved
+  unitsdb_ids:
+  - u:pascal
+  dimension: L^-1 M T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\per\\kelvin":
+  status: resolved
+  unitsdb_ids:
+  - u:kelvin
+  dimension: Θ^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\percent":
+  status: resolved
+  unitsdb_ids:
+  - u:percent
+  dimension: '1'
+  factor: 1/100
+  scale: continuous_ratio
+"\\peta\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:peta
+  - u:meter
+  dimension: L
+  factor: 1000000000000000/1
+  scale: continuous_ratio
+"\\pico\\coulomb":
+  status: resolved
+  unitsdb_ids:
+  - p:pico
+  - u:coulomb
+  dimension: T I
+  factor: 1/1000000000000
+  scale: continuous_ratio
+"\\pico\\coulomb\\metre\\tothe{-1}\\second\\tothe{2}":
+  status: resolved
+  unitsdb_ids:
+  - p:pico
+  - u:coulomb
+  - u:meter
+  - u:second
+  dimension: L^-1 T^3 I
+  factor: 1/1000000000000
+  scale: continuous_ratio
+"\\pico\\coulomb\\second\\tothe{2}\\metre\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - p:pico
+  - u:coulomb
+  - u:second
+  - u:meter
+  dimension: L^-1 T^3 I
+  factor: 1/1000000000000
+  scale: continuous_ratio
+"\\pico\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:pico
+  - u:meter
+  dimension: L
+  factor: 1/1000000000000
+  scale: continuous_ratio
+"\\planckbar":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\planckbar: no unitsdb unit for \\planckbar"
+"\\planckbarNUL":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\planckbarNUL: no unitsdb unit for \\planckbarNUL"
+"\\radian":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\radian\\ampere":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  - u:ampere
+  dimension: I
+  factor: 1/1
+  scale: continuous_ratio
+"\\radian\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\radian\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  - u:meter
+  dimension: L
+  factor: 1/1
+  scale: continuous_ratio
+"\\radian\\radian":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\radian\\tothe{1}":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\radian\\volt":
+  status: resolved
+  unitsdb_ids:
+  - u:radian
+  - u:volt
+  dimension: L^2 M T^-3 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\second":
+  status: resolved
+  unitsdb_ids:
+  - u:second
+  dimension: T
+  factor: 1/1
+  scale: continuous_ratio
+"\\second\\metre":
+  status: resolved
+  unitsdb_ids:
+  - u:second
+  - u:meter
+  dimension: L T
+  factor: 1/1
+  scale: continuous_ratio
+"\\second\\second":
+  status: resolved
+  unitsdb_ids:
+  - u:second
+  dimension: T^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\second\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:second
+  dimension: T^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\siemens":
+  status: resolved
+  unitsdb_ids:
+  - u:siemens
+  dimension: L^-2 M^-1 T^3 I^2
+  factor: 1/1
+  scale: continuous_ratio
+"\\sievert":
+  status: resolved
+  unitsdb_ids:
+  - u:sievert
+  dimension: L^2 T^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\steradian":
+  status: resolved
+  unitsdb_ids:
+  - u:steradian
+  dimension: '1'
+  factor: 1/1
+  scale: continuous_ratio
+"\\teperatur":
+  status: erratum
+  reason: unknown_unit
+  detail: "\\teperatur: no unitsdb unit for \\teperatur"
+"\\tera\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:tera
+  - u:meter
+  dimension: L
+  factor: 1000000000000/1
+  scale: continuous_ratio
+"\\tesla":
+  status: resolved
+  unitsdb_ids:
+  - u:tesla
+  dimension: M T^-2 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\tonne":
+  status: erratum
+  reason: no_conversion
+  detail: "\\tonne: unitsdb gives metric_ton no conversion factor"
+"\\torr":
+  status: erratum
+  reason: no_conversion
+  detail: "\\torr: unitsdb gives torr no conversion factor"
+"\\tothe{-1}\\milli\\dalton\\metre\\tothe{{ 0,5}\\micro\\tothe{-1}\\nanoampere\\tothe{-1}\\micor\\hecto\\second\\tothe{-2/3*kg}\\tothe{}":
+  status: erratum
+  reason: unparseable
+  detail: "\\tothe{-1}\\milli\\dalton\\metre\\tothe{{ 0,5}\\micro\\tothe{-1}\\nanoampere\\tothe{-1}\\micor\\hecto\\second\\tothe{-2/3*kg}\\tothe{}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char
+    7."
+"\\tothe{-2}\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}":
+  status: erratum
+  reason: unparseable
+  detail: "\\tothe{-2}\\metre\\tothe{2}\\micro\\ampere\\tothe{-1}\\hecto\\second\\tothe{-2}:
+    Failed to match: expected one of [[\\x41-\\x5a], [\\x61-\\x7a]] at line 1 char
+    7."
+"\\volt":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  dimension: L^2 M T^-3 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\volt\\ampere":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  - u:ampere
+  dimension: L^2 M T^-3
+  factor: 1/1
+  scale: continuous_ratio
+"\\volt\\degree":
+  status: erratum
+  reason: no_conversion
+  detail: "\\degree: unitsdb gives arc_degree no conversion factor"
+"\\volt\\milli\\volt\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  - p:milli
+  dimension: '1'
+  factor: 1000/1
+  scale: continuous_ratio
+"\\volt\\milli\\volt\\tothe{-1}\\volt":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  - p:milli
+  dimension: L^2 M T^-3 I^-1
+  factor: 1000/1
+  scale: continuous_ratio
+"\\volt\\pico\\coulomb\\tothe{-1}":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  - p:pico
+  - u:coulomb
+  dimension: L^2 M T^-4 I^-2
+  factor: 1000000000000/1
+  scale: continuous_ratio
+"\\volt\\radian":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  - u:radian
+  dimension: L^2 M T^-3 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\volt\\volt":
+  status: resolved
+  unitsdb_ids:
+  - u:volt
+  dimension: L^4 M^2 T^-6 I^-2
+  factor: 1/1
+  scale: continuous_ratio
+"\\watt":
+  status: resolved
+  unitsdb_ids:
+  - u:watt
+  dimension: L^2 M T^-3
+  factor: 1/1
+  scale: continuous_ratio
+"\\weber":
+  status: resolved
+  unitsdb_ids:
+  - u:weber
+  dimension: L^2 M T^-2 I^-1
+  factor: 1/1
+  scale: continuous_ratio
+"\\yocto\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:yocto
+  - u:meter
+  dimension: L
+  factor: 1/1000000000000000000000000
+  scale: continuous_ratio
+"\\yotta\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:yotta
+  - u:meter
+  dimension: L
+  factor: 1000000000000000000000000/1
+  scale: continuous_ratio
+"\\zepto\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:zepto
+  - u:meter
+  dimension: L
+  factor: 1/1000000000000000000000
+  scale: continuous_ratio
+"\\zetta\\metre":
+  status: resolved
+  unitsdb_ids:
+  - p:zetta
+  - u:meter
+  dimension: L
+  factor: 1000000000000000000000/1
+  scale: continuous_ratio
+fahrenheit:
+  status: erratum
+  reason: unparseable
+  detail: 'fahrenheit: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+feet:
+  status: erratum
+  reason: unparseable
+  detail: 'feet: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+ft(U.S. survey):
+  status: erratum
+  reason: unparseable
+  detail: 'ft(U.S. survey): Failed to match: expected one of [''|'', ''\per'', ''\'',
+    ''\squared'', ''\cubed'', ''\tothe''] at line 1 char 1.'
+gallon(U.K.):
+  status: erratum
+  reason: unparseable
+  detail: 'gallon(U.K.): Failed to match: expected one of [''|'', ''\per'', ''\'',
+    ''\squared'', ''\cubed'', ''\tothe''] at line 1 char 1.'
+imperial gallon:
+  status: erratum
+  reason: unparseable
+  detail: 'imperial gallon: Failed to match: expected one of [''|'', ''\per'', ''\'',
+    ''\squared'', ''\cubed'', ''\tothe''] at line 1 char 1.'
+inch:
+  status: erratum
+  reason: unparseable
+  detail: 'inch: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+kilowatt hour:
+  status: erratum
+  reason: unparseable
+  detail: 'kilowatt hour: Failed to match: expected one of [''|'', ''\per'', ''\'',
+    ''\squared'', ''\cubed'', ''\tothe''] at line 1 char 1.'
+knot:
+  status: erratum
+  reason: unparseable
+  detail: 'knot: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+metre:
+  status: erratum
+  reason: unparseable
+  detail: 'metre: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+milimetre of mercury, conventional:
+  status: erratum
+  reason: unparseable
+  detail: 'milimetre of mercury, conventional: Failed to match: expected one of [''|'',
+    ''\per'', ''\'', ''\squared'', ''\cubed'', ''\tothe''] at line 1 char 1.'
+onne:
+  status: erratum
+  reason: unparseable
+  detail: 'onne: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
+ounce:
+  status: erratum
+  reason: unparseable
+  detail: 'ounce: Failed to match: expected one of [''|'', ''\per'', ''\'', ''\squared'',
+    ''\cubed'', ''\tothe''] at line 1 char 1.'
