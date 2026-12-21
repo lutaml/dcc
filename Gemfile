@@ -19,5 +19,11 @@ group :optional do
   gem "tty-table"    # dcc extract files (aligned table)
 end
 
+# Development only: Dcc::Si::UnitResolver requires it lazily. Not in
+# dcc.gemspec, so dcc users opt in by adding unitsml themselves.
+group :development do
+  gem "unitsml", "~> 0.6"
+end
+
 gem "puma", "~> 8.0"
 gem "rackup", "~> 2.3"

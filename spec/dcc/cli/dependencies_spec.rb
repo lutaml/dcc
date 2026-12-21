@@ -55,8 +55,10 @@ RSpec.describe "dcc runtime dependencies" do
   # `tty-table` costs eight further gems to prettify one command, and
   # `sinatra` serves only the opt-in REST API. Their requires are guarded
   # and fall back to plain output / a clear error instead of crashing.
+  # `unitsml` (with `asciiunits` and `parsanol`, which it brings in) serves
+  # only Dcc::Si::UnitResolver, which raises a clear error without it.
   def optional
-    %w[sinatra tty-table]
+    %w[sinatra tty-table unitsml asciiunits parsanol]
   end
 
   it "finds the gems the library requires unguarded" do

@@ -14,6 +14,10 @@ module Dcc
     autoload :Base, "dcc/si/base"
     autoload :V1, "dcc/si/v1"
     autoload :V2, "dcc/si/v2"
+    autoload :UnitResolver, "dcc/si/unit_resolver"
+    autoload :ResolvedUnit, "dcc/si/resolved_unit"
+    autoload :Refusal, "dcc/si/resolved_unit"
+    autoload :DeclaredNonSi, "dcc/si/resolved_unit"
 
     module_function
 
