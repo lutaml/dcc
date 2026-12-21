@@ -46,12 +46,16 @@ module Dcc
 
     # BigDecimal times an exact Rational unit factor, without rounding when
     # the product has a finite decimal form; otherwise rounded to
-    # CONVERSION_PRECISION significant digits.
+    # CONVERSION_PRECISION significant digits. NaN and Infinity have no
+    # Rational form, so they pass through (sign flipped for a negative
+    # factor), as they do through a same-unit sum.
     #
     # @param decimal [BigDecimal]
     # @param factor [Rational, Integer]
     # @return [BigDecimal]
     def self.scale_decimal(decimal, factor)
+      return factor.negative? ? -decimal : decimal unless decimal.finite?
+
       product = decimal.to_r * factor
       digits = terminating_digits(product.denominator)
       return BigDecimal(product, CONVERSION_PRECISION) unless digits

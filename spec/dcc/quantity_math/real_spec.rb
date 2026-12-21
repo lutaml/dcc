@@ -58,6 +58,21 @@ RSpec.describe Dcc::QuantityMath::Real do
         expect((hour + minute).value).to eq(BigDecimal("1.5"))
       end
 
+      it "carries Infinity through the conversion as same-unit sums do" do
+        infinite = described_class.new(value: BigDecimal("Infinity"),
+                                       unit: "\\kilo\\ohm")
+        sum = ohms + infinite
+        expect([sum.value.infinite?, sum.unit]).to eq([1, "\\ohm"])
+      end
+
+      it "carries NaN through the conversion as same-unit sums do" do
+        nan = described_class.new(value: BigDecimal("NaN"),
+                                  unit: "\\kilo\\ohm",
+                                  uncertainty: BigDecimal("NaN"))
+        sum = ohms - nan
+        expect([sum.value.nan?, sum.unit]).to eq([true, "\\ohm"])
+      end
+
       it "keeps CONVERSION_PRECISION digits for a non-terminating result" do
         hour = described_class.new(value: 1, unit: "\\hour")
         minute = described_class.new(value: 1, unit: "\\minute")
