@@ -94,6 +94,26 @@ module Dcc
         )
       end
 
+      # Refuses a unit on an interval or logarithmic scale, for the
+      # operations (`*`, `/`, `**`) that need a ratio scale. A quantity with
+      # no unit, an unresolvable unit or a declared non-SI unit passes
+      # unchecked: there is no scale to judge.
+      #
+      # @param others [Array<Quantity>] further operands to check
+      # @return [void]
+      # @raise [ScaleError] when a resolved unit is not on a ratio scale
+      def ensure_multiplicative!(*others)
+        [self, *others].each do |quantity|
+          next if quantity.unit.nil?
+
+          resolved = quantity.resolved_unit
+          next unless resolved.resolved?
+          next if resolved.scale == RATIO_SCALE
+
+          raise ScaleError.new(quantity.unit, resolved.scale)
+        end
+      end
+
       def to_s
         u = uncertain? ? " ± #{uncertainty}" : ""
         n = unit ? " #{unit}" : ""
