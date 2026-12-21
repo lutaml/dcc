@@ -33,7 +33,10 @@ module Dcc
       end
 
       # @return [Real]
+      # @raise [ScaleError] when either unit is on an interval or
+      #   logarithmic scale
       def *(other)
+        ensure_multiplicative!(other)
         new_value = value * other.value
         new_unit = compose_unit(unit, other.unit)
         Real.new(
@@ -44,7 +47,9 @@ module Dcc
       end
 
       # @return [Real]
+      # @raise [ScaleError] as for `*`
       def /(other)
+        ensure_multiplicative!(other)
         new_value = value / other.value
         new_unit = compose_unit(unit, inverse_unit(other.unit))
         Real.new(
@@ -56,7 +61,9 @@ module Dcc
 
       # @param exponent [Integer]
       # @return [Real]
+      # @raise [ScaleError] as for `*`
       def **(exponent)
+        ensure_multiplicative!
         new_value = value**exponent
         Real.new(
           value: new_value,

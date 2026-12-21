@@ -39,6 +39,21 @@ module Dcc
       end
     end
 
+    # Raised when `*`, `/` or `**` meets a unit on an interval or logarithmic
+    # scale (`\degreeCelsius`), where a product has no meaning. Units the
+    # resolver cannot ground, and declared non-SI units, are not gated.
+    class ScaleError < ::ArgumentError
+      attr_reader :unit, :scale
+
+      def initialize(unit, scale)
+        @unit = unit
+        @scale = scale
+        super("scale error: #{unit.inspect} is on a " \
+              "#{scale || 'mixed'} scale; multiplication, division and " \
+              "powers need a ratio scale")
+      end
+    end
+
     autoload :Quantity, "dcc/quantity_math/quantity"
     autoload :Real, "dcc/quantity_math/real"
     autoload :Matrix, "dcc/quantity_math/matrix"
