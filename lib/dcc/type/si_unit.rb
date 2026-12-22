@@ -22,6 +22,15 @@ module Dcc
 
         value
       end
+
+      # Resolves a si:unit expression through Dcc::Si::UnitResolver, which
+      # loads unitsml / asciiunits only on first use. Returns nil for nil or
+      # an empty string; otherwise a ResolvedUnit, Refusal or DeclaredNonSi.
+      def self.parse(value)
+        return nil if value.nil? || value == ""
+
+        ::Dcc::Si::UnitResolver.resolve(value)
+      end
     end
   end
 end
