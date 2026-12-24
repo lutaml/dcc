@@ -48,7 +48,7 @@ def document
   %(<dcc:d #{root}>#{body}</dcc:d>)
 end
 
-# The parsed DOM node class depends on the lutaml-model line: current lines
+# The parsed DOM node class depends on the lutaml line: current lines
 # parse fragments into Lutaml::Xml::Element, older ones into Moxml::Element.
 DOM_NODE_CLASSES = [
   (Lutaml::Xml::Element if defined?(Lutaml::Xml::Element)),

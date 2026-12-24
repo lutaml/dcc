@@ -7,7 +7,7 @@ module Dcc
     # si:list, si:realListXMLList, si:complexListXMLList, or noQuantity.
     #
     # We use Option B (one attribute per substitution element) — the most
-    # reliable pattern in current lutaml-model. Each si:* element resolves
+    # reliable pattern in current lutaml. Each si:* element resolves
     # via the active type registry to the version-appropriate D-SI class
     # (`Dcc::Si::V2::Real` under `:dcc_v3`, `Dcc::Si::V1::Real` under
     # `:dcc_v2`, etc.).

@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description = <<~DESCRIPTION
     A Ruby library for parsing, validating, converting, signing, and building
     PTB Digital Calibration Certificates (DCC) and D-SI quantity documents.
-    Uses lutaml-model for a fully typed object representation of both XML
+    Uses lutaml for a fully typed object representation of both XML
     schemas, with per-major-version (v2, v3) class hierarchies.
   DESCRIPTION
 

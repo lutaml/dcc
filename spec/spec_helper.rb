@@ -20,8 +20,8 @@ RSpec.configure do |config|
   end
 
   config.before do
-    # Reset lutaml-model global state between specs to avoid cross-test
-    # contamination (per lutaml-model CLAUDE.md).
+    # Reset lutaml global state between specs to avoid cross-test
+    # contamination (per lutaml CLAUDE.md).
     if defined?(Lutaml::Model::GlobalContext) &&
         Lutaml::Model::GlobalContext.respond_to?(:clear_caches)
       Lutaml::Model::GlobalContext.clear_caches
