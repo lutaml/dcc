@@ -399,30 +399,57 @@ RSpec.describe Dcc::Streaming do
   end
 
   describe "memory behaviour" do
-    let(:probe) do
-      lib = File.expand_path("../../lib", __dir__)
-      out, err, status = Open3.capture3(RbConfig.ruby, "-I#{lib}",
-                                        memory_probe_path)
-      raise "probe failed: #{err}" unless status.success?
-
-      JSON.parse(out)
-    end
-
     # The counts are asserted non-zero first: a flat line at zero would
-    # otherwise satisfy the equality and leave the gate blind.
+    # otherwise satisfy the comparison and leave the gate blind.
     it "does not accumulate models, DOM nodes or fragment strings",
        :aggregate_failures do
-      expect(probe["heap_growth_kb"]).to be < probe["budget_kb"]
+      probe = run_memory_probe
       expect(probe["items_first"]).to be_positive
       expect(probe["elements_first"]).to be_positive
-      expect(probe["items_last"]).to eq(probe["items_first"])
-      expect(probe["elements_last"]).to eq(probe["elements_first"])
+      expect(memory_gate_failures(probe)).to be_empty
     end
+
+    # Proves the gate is not blind: a consumer that keeps every item it is
+    # given must trip all three measurements.
+    it "fails the gate for a consumer that hoards every item",
+       :aggregate_failures do
+      probe = run_memory_probe("leak")
+      expect(probe["hoarded"]).to eq(probe["yielded"])
+      expect(memory_gate_failures(probe)).to contain_exactly(:heap, :items,
+                                                             :elements)
+    end
+  end
+
+  # One item's worth of slack on the object counts. The probe already takes
+  # the minimum over a window of samples to drop the stale stack reference
+  # Windows' conservative GC scan can leave to the previous item; this
+  # covers the case where such a reference persists across a whole window.
+  # It is bounded and does not grow with the stream, whereas a leak between
+  # the probe's windows adds one item per streamed item (well over 100).
+  def stale_item_allowance = 1
+
+  # The measurements of a probe run that show accumulation, as symbols.
+  def memory_gate_failures(probe)
+    per_item = probe["elements_first"].to_f / probe["items_first"]
+    {
+      heap: probe["heap_growth_kb"] >= probe["budget_kb"],
+      items: growth(probe, "items") > stale_item_allowance,
+      elements: growth(probe, "elements") > stale_item_allowance * per_item,
+    }.select { |_, failed| failed }.keys
+  end
+
+  def growth(probe, metric)
+    probe["#{metric}_last"] - probe["#{metric}_first"]
   end
 
   # Runs in a child process so the suite's own loaded state and RSpec's
   # per-example retention cannot pollute the measurement.
-  def memory_probe_path
-    File.expand_path("../support/streaming_memory_probe.rb", __dir__)
+  def run_memory_probe(*args)
+    lib = File.expand_path("../../lib", __dir__)
+    probe = File.expand_path("../support/streaming_memory_probe.rb", __dir__)
+    out, err, status = Open3.capture3(RbConfig.ruby, "-I#{lib}", probe, *args)
+    raise "probe failed: #{err}" unless status.success?
+
+    JSON.parse(out)
   end
 end
