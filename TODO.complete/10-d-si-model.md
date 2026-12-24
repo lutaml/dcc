@@ -31,7 +31,7 @@ Build `Dcc::Si::V1::*` and `Dcc::Si::V2::*` covering all D-SI quantity types, un
 - `lib/dcc/si/v2.rb`, `lib/dcc/si/v2/configuration.rb` (CONTEXT_ID=:dsi_v2), `lib/dcc/si/v2/common_elements.rb`, and wrappers.
 
 ## Design notes
-- Substitution group (`si:quantityType` head) modeled via multiple optional collection attributes (Option B from plan) — most reliable in current lutaml-model.
+- Substitution group (`si:quantityType` head) modeled via multiple optional collection attributes (Option B from plan) — most reliable in current lutaml.
 - `XMLList` types use `Dcc::Type::DecimalXmlList` for value lists.
 - D-SI v1 has deprecated `expandedUnc`/`coverageInterval`; v2 uses `expandedMU`/`coverageIntervalMU`. Both modules exist so old fixtures round-trip.
 - D-SI v2 imports QUDT for `quantityTypeQUDT`.

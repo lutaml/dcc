@@ -5,7 +5,7 @@ PTB https://ptb.de[Digital Calibration Certificates^] (DCC) and
 https://ptb.de/d-si[D-SI^] quantity documents.
 
 Built on top of the
-https://github.com/lutaml/lutaml-model[`lutaml-model`^] framework, `dcc`
+https://github.com/lutaml/lutaml[`lutaml`^] framework, `dcc`
 provides a fully typed Ruby object representation of both the DCC and D-SI
 XML schemas, with per-major-version class hierarchies mirroring the approach
 used by the https://github.com/plurimath/mml[`mml`^] gem for MathML.
