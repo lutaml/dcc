@@ -68,6 +68,39 @@ RSpec.describe Dcc::QuantityMath::Real do # rubocop:disable RSpec/SpecFilePathFo
     end
   end
 
+  describe "scale legality gate on Complex" do
+    def complex(unit)
+      Dcc::QuantityMath::Complex.cartesian(real: real(1, unit),
+                                           imag: real(2, unit))
+    end
+
+    let(:z_celsius) { complex("\\degreeCelsius") }
+    let(:z_kelvin) { complex("\\kelvin") }
+
+    it "refuses multiplying an interval-scale complex" do
+      expect { z_celsius * z_kelvin }
+        .to raise_error(Dcc::QuantityMath::ScaleError, /continuous_interval/)
+    end
+
+    it "refuses an interval-scale divisor" do
+      expect { z_kelvin / z_celsius }
+        .to raise_error(Dcc::QuantityMath::ScaleError)
+    end
+
+    it "refuses dividing an interval-scale complex" do
+      expect { z_celsius / z_kelvin }
+        .to raise_error(Dcc::QuantityMath::ScaleError)
+    end
+
+    it "allows a ratio-scale product" do
+      expect((z_kelvin * z_kelvin).real.value).to eq(BigDecimal(-3))
+    end
+
+    it "allows a unitless product" do
+      expect((complex(nil) * complex(nil)).imag.value).to eq(BigDecimal(4))
+    end
+  end
+
   describe "scale legality gate on units that cannot be judged" do
     it "lets unitless quantities through" do
       expect((two * two).value).to eq(BigDecimal(4))
