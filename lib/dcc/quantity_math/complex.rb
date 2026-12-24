@@ -123,7 +123,10 @@ module Dcc
       end
 
       # @return [Complex]
+      # @raise [ScaleError] when either unit is on an interval or
+      #   logarithmic scale
       def *(other)
+        ensure_multiplicative!(other)
         combine(other,
                 value: to_c * other.to_c,
                 unit: compose_unit(unit, other.unit),
@@ -136,8 +139,10 @@ module Dcc
       # `1/z2` and `-z1/z2^2` are computed at full precision instead.
       #
       # @raise [ZeroDivisionError] when `other` is exactly 0 + 0i.
+      # @raise [ScaleError] as for `*`
       # @return [Complex]
       def /(other)
+        ensure_multiplicative!(other)
         ensure_nonzero!(other)
         divisor = other.to_c
         d_self, d_other = division_derivatives(divisor)
@@ -226,6 +231,11 @@ module Dcc
         return if matrix.units.uniq.size == 1
 
         raise ::ArgumentError, "unit mismatch: #{matrix.units.inspect}"
+      end
+
+      # Both components share one unit, so the real part stands for each.
+      def ensure_multiplicative!(other)
+        real.ensure_multiplicative!(other.real)
       end
 
       def ensure_nonzero!(other)
