@@ -22,6 +22,16 @@ module Dcc
       autoload :ExpandedUncXmlList, "dcc/si/base/expanded_unc_xml_list"
       autoload :MeasurementUncertaintyUnivariate,
                "dcc/si/base/measurement_uncertainty_univariate"
+      autoload :CovarianceMatrixEntry, "dcc/si/base/covariance_matrix_entry"
+      autoload :CovarianceMatrixColumn, "dcc/si/base/covariance_matrix_column"
+      autoload :CovarianceMatrix, "dcc/si/base/covariance_matrix"
+      autoload :EllipsoidalRegion, "dcc/si/base/ellipsoidal_region"
+      autoload :RectangularRegion, "dcc/si/base/rectangular_region"
+      autoload :ListMeasurementUncertaintyUnivariate,
+               "dcc/si/base/list_measurement_uncertainty_univariate"
+      autoload :ListCoverageIntervalMU,
+               "dcc/si/base/list_coverage_interval_mu"
+      autoload :ListUnivariateUnc, "dcc/si/base/list_univariate_unc"
     end
   end
 end
