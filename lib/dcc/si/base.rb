@@ -29,6 +29,8 @@ module Dcc
       autoload :RectangularRegion, "dcc/si/base/rectangular_region"
       autoload :ListMeasurementUncertaintyUnivariate,
                "dcc/si/base/list_measurement_uncertainty_univariate"
+      autoload :ListCoverageIntervalMU,
+               "dcc/si/base/list_coverage_interval_mu"
       autoload :ListUnivariateUnc, "dcc/si/base/list_univariate_unc"
     end
   end

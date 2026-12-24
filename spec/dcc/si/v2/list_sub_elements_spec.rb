@@ -122,5 +122,38 @@ RSpec.describe "D-SI list sub-elements round trip" do # rubocop:disable RSpec/De
       expect(round_trip(described_class, xml))
         .to include("<si:uncertainty>0.02</si:uncertainty>")
     end
+
+    context "with a coverageIntervalMU, typed si:coverageIntervalType" do
+      let(:xml) do
+        "<si:listMeasurementUncertaintyUnivariate " \
+          'xmlns:si="https://ptb.de/si">' \
+          "<si:coverageIntervalMU>" \
+          "<si:standardUnc>0.015</si:standardUnc>" \
+          "<si:intervalMin>9.9</si:intervalMin>" \
+          "<si:intervalMax>10.1</si:intervalMax>" \
+          "<si:coverageProbability>0.95</si:coverageProbability>" \
+          "<si:distribution>normal</si:distribution>" \
+          "</si:coverageIntervalMU>" \
+          "</si:listMeasurementUncertaintyUnivariate>"
+      end
+
+      it "reads standardUnc" do
+        expect(described_class.from_xml(xml).coverage_interval_mu.standard_unc)
+          .to eq("0.015")
+      end
+
+      it "writes standardUnc back" do
+        expect(round_trip(described_class, xml))
+          .to include("<si:standardUnc>0.015</si:standardUnc>")
+      end
+
+      it "writes the interval, probability and distribution back" do
+        expect(round_trip(described_class, xml))
+          .to include("<si:intervalMin>9.9</si:intervalMin>",
+                      "<si:intervalMax>10.1</si:intervalMax>",
+                      "<si:coverageProbability>0.95</si:coverageProbability>",
+                      "<si:distribution>normal</si:distribution>")
+      end
+    end
   end
 end

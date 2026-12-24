@@ -14,7 +14,7 @@ module Dcc
           klass.class_eval do
             attribute :standard_mu, :standardMU
             attribute :expanded_mu, :expandedMU
-            attribute :coverage_interval_mu, :coverageIntervalMU
+            attribute :coverage_interval_mu, :listCoverageIntervalMU
             attribute :expanded_unc, :expandedUnc
             attribute :coverage_interval, :coverageInterval
 
