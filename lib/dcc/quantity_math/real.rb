@@ -36,9 +36,8 @@ module Dcc
       # @raise [ScaleError] when either unit is on an interval or
       #   logarithmic scale
       def *(other)
-        ensure_multiplicative!(other)
+        new_unit = product_unit(other)
         new_value = value * other.value
-        new_unit = compose_unit(unit, other.unit)
         Real.new(
           value: new_value,
           unit: new_unit,
@@ -49,9 +48,8 @@ module Dcc
       # @return [Real]
       # @raise [ScaleError] as for `*`
       def /(other)
-        ensure_multiplicative!(other)
+        new_unit = product_unit(other, divide: true)
         new_value = value / other.value
-        new_unit = compose_unit(unit, inverse_unit(other.unit))
         Real.new(
           value: new_value,
           unit: new_unit,
@@ -63,11 +61,11 @@ module Dcc
       # @return [Real]
       # @raise [ScaleError] as for `*`
       def **(exponent)
-        ensure_multiplicative!
+        new_unit = powered_unit(exponent)
         new_value = value**exponent
         Real.new(
           value: new_value,
-          unit: unit && "^#{exponent}",
+          unit: new_unit,
           uncertainty: power_uncertainty(exponent, new_value),
         )
       end
@@ -101,20 +99,6 @@ module Dcc
 
         derivative = exponent * (value**(exponent - 1))
         (derivative.abs * uncertainty)
-      end
-
-      def compose_unit(u1, u2)
-        return nil if u1.nil? && u2.nil?
-        return u1 if u2.nil?
-        return u2 if u1.nil?
-
-        "#{u1}\\cdot#{u2}"
-      end
-
-      def inverse_unit(u)
-        return nil if u.nil?
-
-        "#{u}^-1"
       end
     end
   end

@@ -114,6 +114,29 @@ module Dcc
         end
       end
 
+      # D-SI multiplication is juxtaposition. Division reverses the power
+      # of every factor in the divisor, including its own \per terms.
+      def product_unit(other, divide: false)
+        ensure_multiplicative!(other)
+        right = divide ? other.powered_unit(-1) : other.unit
+        return right unless unit
+        return unit unless right
+
+        "#{unit}#{right}"
+      end
+
+      def powered_unit(exponent)
+        ensure_multiplicative!
+        return unit if unit.nil? || exponent == 1
+
+        resolved = resolved_unit
+        return "#{unit}^#{exponent}" unless resolved.resolved?
+
+        resolved.components.map do |component|
+          powered_term(component.token, component.power * exponent)
+        end.join
+      end
+
       def to_s
         u = uncertain? ? " ± #{uncertainty}" : ""
         n = unit ? " #{unit}" : ""
@@ -121,6 +144,23 @@ module Dcc
       end
 
       private
+
+      def powered_term(token, power)
+        prefix = power.negative? ? "\\per" : ""
+        "#{prefix}#{token}#{power_suffix(power.abs)}"
+      end
+
+      def power_suffix(power)
+        return "" if power == 1
+        return "\\squared" if power == 2
+        return "\\cubed" if power == 3
+
+        # Parsed decimal powers are stored as exact Rationals.
+        if power.is_a?(Rational)
+          power = QuantityMath.scale_decimal(BigDecimal(1), power).to_s("F")
+        end
+        "\\tothe{#{power}}"
+      end
 
       def cast_decimal(value)
         return value if value.is_a?(::BigDecimal)

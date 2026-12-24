@@ -145,7 +145,8 @@ RSpec.describe Dcc::QuantityMath::Complex do
       product = z1 * z2
       expect(product.real.value).to eq(BigDecimal("-5"))
       expect(product.imag.value).to eq(BigDecimal(10))
-      expect(product.unit).to eq("\\ohm\\cdot\\ohm")
+      expect(product.unit).to eq("\\ohm\\ohm")
+      expect(product.real.resolved_unit).to be_resolved
     end
 
     it "propagates the full 2x2 covariance, off-diagonal included" do
@@ -161,7 +162,8 @@ RSpec.describe Dcc::QuantityMath::Complex do
       ratio = z1 / z2
       expect(ratio.real.value).to eq(BigDecimal("2.2"))
       expect(ratio.imag.value).to eq(BigDecimal("-0.4"))
-      expect(ratio.unit).to eq("\\ohm\\cdot\\ohm^-1")
+      expect(ratio.unit).to eq("\\ohm\\per\\ohm")
+      expect(ratio.real.resolved_unit).to be_dimensionless
     end
 
     it "propagates the full 2x2 covariance" do
