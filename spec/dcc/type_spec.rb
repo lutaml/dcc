@@ -255,7 +255,7 @@ RSpec.describe Dcc::Type::DecimalXmlList do
   end
 
   # A decimal XML list is one element holding space-separated values. If the
-  # cast result looks like a collection to lutaml-model, the list is split into
+  # cast result looks like a collection to lutaml, the list is split into
   # one element per value, each rendering a Ruby array literal.
   describe "round-trip through a model attribute" do
     before { Dcc::Si::V2.load_all! }

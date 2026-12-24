@@ -10,7 +10,7 @@ module Dcc
     # (e.g. `<si:valueXMLList>306 373 448</si:valueXMLList>`). Parses to/from
     # a `Values` list of BigDecimal.
     #
-    # `cast` deliberately does not return a plain Array: lutaml-model treats an
+    # `cast` deliberately does not return a plain Array: lutaml treats an
     # Array-valued attribute as a collection and would emit one element per
     # decimal instead of a single space-separated list.
     class DecimalXmlList < Lutaml::Model::Type::Value

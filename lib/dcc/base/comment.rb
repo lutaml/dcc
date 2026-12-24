@@ -3,7 +3,7 @@
 module Dcc
   module Base
     # `dcc:comment` — wildcard (`xs:any namespace="##any"`) wrapper around
-    # arbitrary XML. The contents are preserved as a raw XML string; lutaml-model
+    # arbitrary XML. The contents are preserved as a raw XML string; lutaml
     # requires `map_all` to be the only mapping in a class, so the comment
     # element lives in its own class referenced by `DigitalCalibrationCertificate`.
     module Comment
