@@ -126,10 +126,10 @@ module Dcc
       # @raise [ScaleError] when either unit is on an interval or
       #   logarithmic scale
       def *(other)
-        ensure_multiplicative!(other)
+        new_unit = real.product_unit(other.real)
         combine(other,
                 value: to_c * other.to_c,
-                unit: compose_unit(unit, other.unit),
+                unit: new_unit,
                 d_self: other.to_c,
                 d_other: to_c)
       end
@@ -142,13 +142,13 @@ module Dcc
       # @raise [ScaleError] as for `*`
       # @return [Complex]
       def /(other)
-        ensure_multiplicative!(other)
+        new_unit = real.product_unit(other.real, divide: true)
         ensure_nonzero!(other)
         divisor = other.to_c
         d_self, d_other = division_derivatives(divisor)
         combine(other,
                 value: to_c / divisor,
-                unit: compose_unit(unit, inverse_unit(other.unit)),
+                unit: new_unit,
                 d_self: d_self, d_other: d_other)
       end
 
@@ -233,29 +233,10 @@ module Dcc
         raise ::ArgumentError, "unit mismatch: #{matrix.units.inspect}"
       end
 
-      # Both components share one unit, so the real part stands for each.
-      def ensure_multiplicative!(other)
-        real.ensure_multiplicative!(other.real)
-      end
-
       def ensure_nonzero!(other)
         return unless other.to_c.zero?
 
         raise ::ZeroDivisionError, "divided by a zero complex quantity"
-      end
-
-      def compose_unit(left, right)
-        return nil if left.nil? && right.nil?
-        return left if right.nil?
-        return right if left.nil?
-
-        "#{left}\\cdot#{right}"
-      end
-
-      def inverse_unit(unit)
-        return nil if unit.nil?
-
-        "#{unit}^-1"
       end
     end
   end

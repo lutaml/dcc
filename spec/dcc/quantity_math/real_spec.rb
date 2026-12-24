@@ -201,6 +201,48 @@ RSpec.describe Dcc::QuantityMath::Real do
     end
   end
 
+  describe "addition after arithmetic" do
+    let(:volts) { described_class.new(value: 10, unit: "\\volt") }
+    let(:amps) { described_class.new(value: 2, unit: "\\ampere") }
+    let(:ohm) { described_class.new(value: 1, unit: "\\ohm") }
+
+    it "adds resistance after dividing voltage by current" do
+      resistance = volts / amps
+      expect((resistance + ohm).value).to eq(6)
+      sum = ohm + resistance
+      expect([sum.value, sum.unit]).to eq([6, "\\ohm"])
+    end
+
+    it "converts a prefixed product in either direction" do
+      product = described_class.new(value: 1, unit: "\\kilo\\ohm") * amps
+      expect((product + volts).value).to eq(BigDecimal("2.01"))
+      expect((volts + product).value).to eq(2010)
+    end
+
+    it "retains the base unit when squaring current" do
+      square = described_class.new(value: 1, unit: "\\ampere\\squared")
+      expect(((amps**2) + square).value).to eq(5)
+    end
+
+    it "inverts every term of a powered quotient" do
+      reciprocal = described_class.new(value: 1) / ((volts / amps)**2)
+      inverse = described_class.new(value: 1, unit: "\\per\\ohm\\squared")
+      expect((inverse + reciprocal).value).to eq(BigDecimal("1.04"))
+    end
+
+    it "keeps decimal powers parseable when inverting a unit" do
+      root = described_class.new(value: 2, unit: "\\ampere\\tothe{0.5}")
+      inverse = described_class.new(value: 1) / root
+      expect(inverse.resolved_unit.dimension).to eq({ I: Rational(-1, 2) })
+    end
+
+    it "raises the prefix factor along with the unit" do
+      fourth = described_class.new(value: 2, unit: "\\kilo\\ohm")**4
+      base = described_class.new(value: 1, unit: "\\ohm\\tothe{4}")
+      expect((base + fourth).value).to eq(16_000_000_000_001)
+    end
+  end
+
   describe "#to_s" do
     it "includes value, uncertainty, and unit" do
       expect(ten_k.to_s).to include("0.1")
