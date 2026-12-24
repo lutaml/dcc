@@ -8,9 +8,8 @@ module Dcc
     # `Dcc::QuantityMath::Real` for arithmetic. Immutable.
     #
     # `unit` stays the siunitx String as written. `resolved_unit` grounds it
-    # in unitsdb through `Dcc::Si::UnitResolver` on first use, so the
-    # optional unitsml gem is only needed when two different unit strings
-    # meet.
+    # in unitsdb through `Dcc::Si::UnitResolver` on first use. Arithmetic
+    # needs the optional unitsml gem only to convert between different units.
     class Quantity
       RATIO_SCALE = "continuous_ratio"
 
@@ -97,7 +96,7 @@ module Dcc
       # Refuses a unit on an interval or logarithmic scale, for the
       # operations (`*`, `/`, `**`) that need a ratio scale. A quantity with
       # no unit, an unresolvable unit or a declared non-SI unit passes
-      # unchecked: there is no scale to judge.
+      # unchecked, as does a unit when the resolver is unavailable.
       #
       # @param others [Array<Quantity>] further operands to check
       # @return [void]
@@ -111,6 +110,8 @@ module Dcc
           next if resolved.scale == RATIO_SCALE
 
           raise ScaleError.new(quantity.unit, resolved.scale)
+        rescue ::Dcc::MissingDependencyError
+          next
         end
       end
 
@@ -152,6 +153,8 @@ module Dcc
         end
 
         ensure_ratio_scale!(other)
+      rescue ::Dcc::MissingDependencyError => e
+        raise UnitMismatchError.new(unit, other.unit, e.message)
       end
 
       # An interval or logarithmic scale needs more than a factor (and has

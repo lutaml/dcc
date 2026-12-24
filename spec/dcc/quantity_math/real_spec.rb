@@ -13,6 +13,44 @@ RSpec.describe Dcc::QuantityMath::Real do
                         uncertainty: BigDecimal("0.2"))
   end
 
+  context "without unitsml" do
+    let(:ohms) { described_class.new(value: 2, unit: "\\ohm") }
+
+    before do
+      error = Dcc::MissingDependencyError.new(
+        gem_name: "unitsml", feature: Dcc::Si::UnitResolver::FEATURE,
+      )
+      allow(Dcc::Si::UnitResolver).to receive(:resolve).and_raise(error)
+    end
+
+    it "multiplies a quantity by a unitless scalar" do
+      kelvin = described_class.new(value: 1, unit: "\\kelvin")
+      expect(kelvin * described_class.new(value: 2))
+        .to have_attributes(value: BigDecimal(2), unit: "\\kelvin")
+    end
+
+    it "divides quantities with the same unit" do
+      divisor = described_class.new(value: 1, unit: "\\ohm")
+      expect(ohms / divisor)
+        .to have_attributes(value: BigDecimal(2), unit: "\\ohm\\cdot\\ohm^-1")
+    end
+
+    it "raises a quantity to a power" do
+      expect((ohms**2).value).to eq(BigDecimal(4))
+    end
+
+    it "reports mismatched units on addition" do
+      expect { ohms + ten_k }
+        .to raise_error(Dcc::QuantityMath::UnitMismatchError, /ohm.*kelvin/)
+    end
+
+    it "refuses subtraction when conversion is unavailable" do
+      kilo_ohms = described_class.new(value: 1, unit: "\\kilo\\ohm")
+      expect { ohms - kilo_ohms }
+        .to raise_error(Dcc::QuantityMath::UnitMismatchError, /ohm.*kilo/)
+    end
+  end
+
   describe "#+" do
     it "adds values and propagates uncertainty via RSS" do
       sum = ten_k + twenty_k
