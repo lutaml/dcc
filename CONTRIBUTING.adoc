@@ -43,7 +43,7 @@ doing it through the model would discard the very constructs the transform
 has to carry. Revisit and remove this exception when the parser round-trips
 a DCC without loss, at which point the transform can run on the model.
 * Doubles in specs — use real model instances.
-* Hand-rolled `to_h`/`from_h` on model classes — use lutaml-model mappings.
+* Hand-rolled `to_h`/`from_h` on model classes — use lutaml mappings.
 
 === Required
 * `# frozen_string_literal: true` at the top of every Ruby file.
