@@ -29,6 +29,14 @@ module Dcc
       autoload :ExpandedUncXmlList, "dcc/si/v2/expanded_unc_xml_list"
       autoload :MeasurementUncertaintyUnivariate,
                "dcc/si/v2/measurement_uncertainty_univariate"
+      autoload :CovarianceMatrixEntry, "dcc/si/v2/covariance_matrix_entry"
+      autoload :CovarianceMatrixColumn, "dcc/si/v2/covariance_matrix_column"
+      autoload :CovarianceMatrix, "dcc/si/v2/covariance_matrix"
+      autoload :EllipsoidalRegion, "dcc/si/v2/ellipsoidal_region"
+      autoload :RectangularRegion, "dcc/si/v2/rectangular_region"
+      autoload :ListMeasurementUncertaintyUnivariate,
+               "dcc/si/v2/list_measurement_uncertainty_univariate"
+      autoload :ListUnivariateUnc, "dcc/si/v2/list_univariate_unc"
 
       ROOT_ELEMENT_TAG = "real"
 
@@ -42,6 +50,9 @@ module Dcc
         CoverageIntervalMU CoverageIntervalMUXMLList
         ExpandedUnc CoverageInterval
         ExpandedUncXmlList MeasurementUncertaintyUnivariate
+        CovarianceMatrixEntry CovarianceMatrixColumn CovarianceMatrix
+        EllipsoidalRegion RectangularRegion
+        ListMeasurementUncertaintyUnivariate ListUnivariateUnc
       ].freeze
 
       def self.load_all!
