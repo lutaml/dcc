@@ -130,12 +130,7 @@ module Dcc
         ensure_multiplicative!
         return unit if unit.nil? || exponent == 1
 
-        resolved = resolved_unit
-        return "#{unit}^#{exponent}" unless resolved.resolved?
-
-        resolved.components.map do |component|
-          powered_term(component.token, component.power * exponent)
-        end.join
+        composed_power_unit(exponent)
       end
 
       def to_s
@@ -145,6 +140,20 @@ module Dcc
       end
 
       private
+
+      # The powered unit string. An unresolvable unit — including one the
+      # optional unitsml gem cannot resolve — stays the plain string form
+      # (same contract as ensure_multiplicative!).
+      def composed_power_unit(exponent)
+        resolved = resolved_unit
+        return "#{unit}^#{exponent}" unless resolved.resolved?
+
+        resolved.components.map do |component|
+          powered_term(component.token, component.power * exponent)
+        end.join
+      rescue ::Dcc::MissingDependencyError
+        "#{unit}^#{exponent}"
+      end
 
       def powered_term(token, power)
         prefix = power.negative? ? "\\per" : ""

@@ -32,7 +32,7 @@ RSpec.describe Dcc::QuantityMath::Real do
     it "divides quantities with the same unit" do
       divisor = described_class.new(value: 1, unit: "\\ohm")
       expect(ohms / divisor)
-        .to have_attributes(value: BigDecimal(2), unit: "\\ohm\\cdot\\ohm^-1")
+        .to have_attributes(value: BigDecimal(2), unit: "\\ohm\\ohm^-1")
     end
 
     it "raises a quantity to a power" do
